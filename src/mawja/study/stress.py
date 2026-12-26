@@ -39,8 +39,8 @@ def falls(r: pd.Series, first: str, last: str) -> list[int]:
     return sorted(out)
 
 
-def run(first: str, last: str, driver: str = "SPY") -> pd.DataFrame:
-    r, w = data.returns("world"), data.weights("world")
+def run(first: str, last: str, driver: str = "SPY", portfolio: str = "world") -> pd.DataFrame:
+    r, w = data.returns(portfolio), data.weights(portfolio)
     rows = []
     for at in falls(r[driver], first, last):
         past, after = r.iloc[:at + 1], r.iloc[at + 1:at + 1 + DAYS]
@@ -48,10 +48,11 @@ def run(first: str, last: str, driver: str = "SPY") -> pd.DataFrame:
         shock = {driver: float(real[driver])}
         now = covariance_tonight(past)
         signs = np.sign(past.iloc[-250:].corr()[driver])
+        bad = S.covariance_of_bad_days(past, driver)
         guess = {"alone": pd.Series(0.0, r.columns) + pd.Series(shock).reindex(r.columns).fillna(0), "today": S.spread(shock, now),
-                 "bad_days": S.spread(shock, S.covariance_of_bad_days(past, driver)), "one": S.together(shock, now, signs)}
+                 "bad_days": S.spread(shock, bad), "one": S.together(shock, now, signs)}
         rows.append({"first": r.index[at], "last": after.index[-1], "shares": shock[driver], "loss": -float(real @ w)} |
-                    {k: -float(v @ w) for k, v in guess.items()} | {"doubt": S.doubt([driver], now, w, DAYS)})
+                    {k: -float(v @ w) for k, v in guess.items()} | {"doubt": S.doubt([driver], bad, w, DAYS)})
     return pd.DataFrame(rows)
 
 

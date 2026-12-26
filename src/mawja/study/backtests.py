@@ -24,6 +24,10 @@ def shares(first: str = "2013-01-01", last: str = "2026-12-18") -> pd.DataFrame:
     return methods.replay(data.returns("casablanca"), data.weights("casablanca"), first, last)
 
 
+def replay(portfolio: str, first: str, last: str) -> pd.DataFrame:
+    return methods.replay(data.returns(portfolio), data.weights(portfolio), first, last)
+
+
 def index(first: str = "2006-01-01", last: str = "2026-12-18") -> pd.DataFrame:
     r = data.masi().pct_change().iloc[1:].to_frame("MASI")
     return methods.replay(r, pd.Series({"MASI": 1.0}), first, last, methods.ALONE)
@@ -78,7 +82,8 @@ def judge(d: pd.DataFrame, leaders: bool = True) -> list[dict]:
         b = loss > v99
         rows.append({"method": m, "days": len(x), "count": tests.count(b, 0.99), "order": tests.order(b), "light": tests.light(b),
                      "beyond975": tests.count(loss > v975, 0.975), "shortfall": tests.shortfall(loss, v975, es, 0.975), "score": float(s[m].mean()),
-                     "against_history": tests.compare(s[m], s["history"]) if m != "history" else None, "set": best.get(m),
+                     "against_history": tests.compare(s[m], s["history"]) if m != "history" else None,
+                     "against_filtered": tests.compare(s[m], s["filtered"]) if m != "filtered" and "filtered" in s else None, "set": best.get(m),
                      "var99": float(v99.mean()), "es975": float(es.mean()), "capital": capital(v99, b)})
     return rows
 

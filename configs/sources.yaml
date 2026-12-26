@@ -29,6 +29,36 @@ etf:
   - path: data/public_markets/sources/raw__equity__YF_DBC.parquet
     sha256: 0838b3acebf32b74bda9949f9dfeef39f8359e19f8fe84da41abd5e04e75fa3b
     bytes: 254237
+  - path: data/public_markets/sources/raw__equity__YF_IWM.parquet
+    sha256: 7f619306be865a45929c62f3c97aef126d0b2383e010f40c937039e1b852d8cf
+    bytes: 347181
+  - path: data/public_markets/sources/raw__equity__YF_QQQ.parquet
+    sha256: 6693991e5d8d4b9e186fbfc56a71a9858cd2de48d6b4d548576a1ca5e5b0b646
+    bytes: 363875
+  - path: data/public_markets/sources/raw__equity__YF_XLE.parquet
+    sha256: 24430afbf49d5afa7c7248fbc22bff68b4c95e80d599b3a029d35e06995cf3ca
+    bytes: 363473
+  - path: data/public_markets/sources/raw__equity__YF_XLF.parquet
+    sha256: 874ba3d09444581c06cb9d28ef7acb8f6bf7a180fbf539888672a08e9ce5458f
+    bytes: 362965
+  - path: data/public_markets/sources/raw__equity__YF_XLU.parquet
+    sha256: d063b0674e01a860e7db2401b8a0259f306cca068c96ccf16978e920abd68709
+    bytes: 358355
+  - path: data/public_markets/sources/raw__equity__YF_XLV.parquet
+    sha256: 1d1768b9f20dcc569759a0afff478c2cfd1157103d4047504c4735a9fa71cf29
+    bytes: 355261
+  - path: data/public_markets/sources/raw__equity__YF_AGG.parquet
+    sha256: 5ea91d0233f5c387fea75acfcea5791012db6b0ab0abe8244e2b3957b049bfa0
+    bytes: 295145
+  - path: data/public_markets/sources/raw__equity__YF_SHY.parquet
+    sha256: d7922d95452b86c3fa22b66b754b66d42063325211a15a63da0c48ce3972fb79
+    bytes: 290141
+  - path: data/public_markets/sources/raw__equity__YF_SLV.parquet
+    sha256: 29f0760226566411d3a67a8112738babe47889e0ecc69ba61c1a314faeb0700b
+    bytes: 174710
+  - path: data/public_markets/sources/raw__equity__YF_USO.parquet
+    sha256: 2561345af8de809d577f8ae3f22174487badb1896e91cb73503336d839d16f34
+    bytes: 195451
 etf_witness:
   url: https://raw.githubusercontent.com/Akhairnar313/NLA-based-Quant-Toolkit-Yield-Curves-Portfolio-Risk/451126bee10534344289cc87b260f0e3796e932a
   files:
@@ -71,6 +101,18 @@ casablanca_long:
   - path: data/raw/stock/ADH.csv
     sha256: f3907c1e6ca8072985ab7270d0e846a3c250ceda859e342885752cb67c2a6c31
     bytes: 158515
+  - path: data/raw/stock/CMA.csv
+    sha256: 6ec103c69eda4e6950c497681b66369b652006272dcc427f717abaac1ab2bd20
+    bytes: 125368
+  - path: data/raw/stock/COL.csv
+    sha256: 7c34c43f1a6a1fe1960af9a9eb8d6ffe3fe98cb6effa217d1a01a2d4430d5cfe
+    bytes: 139181
+  - path: data/raw/stock/CRS.csv
+    sha256: 828d2a137a3bb4f4ab900aba83ac7480b70b5243f717a3c5bb17e00de3a3fb12
+    bytes: 97587
+  - path: data/raw/stock/M2M.csv
+    sha256: fcd712e400eb3fe5e2a0261c4676ea4b0262ceff038d0055942247012a3217de
+    bytes: 90383
 casablanca_official:
   url: https://raw.githubusercontent.com/elouaragli/bourse-officielle/9a9aa7cb23033aaa9fd6ce37cbe3a38d9870d1c4
   files:
@@ -101,6 +143,228 @@ casablanca_official:
   - path: data/officiel/historique_valeurs/ADH_ajuste.csv
     sha256: 1b47b4aa5d2de1c9da9e09c59e07a099bd708149dd8e2d44dd5e211d8a80157e
     bytes: 81536
+  - path: data/officiel/historique_valeurs/ADI_ajuste.csv
+    sha256: 8723da40617c38ef92cfe06a7abe18ccb4c4daf5695aa01a37b30e8f8e4aeedf
+    bytes: 70545
+  - path: data/officiel/historique_valeurs/AFI_ajuste.csv
+    sha256: 798702137ed7cdf86086b6da40f5ba1112f1884872f4514964d20aee44c4d983
+    bytes: 70649
+  - path: data/officiel/historique_valeurs/AFM_ajuste.csv
+    sha256: 528ac065d3e43e41a90f61c8726265016907fafa741ab56b70fb56cc4b0a904f
+    bytes: 55402
+  - path: data/officiel/historique_valeurs/AGM_ajuste.csv
+    sha256: 0bd3f7b4f05dc07431421b547dd8ffdbe3dcf19fd9e6ac3b8374da46d97fb281
+    bytes: 49812
+  - path: data/officiel/historique_valeurs/AKT_ajuste.csv
+    sha256: 211cca459011de5ff48c26eea0ceace37a846b8d69879fd3e63dfcf1930ace6f
+    bytes: 67713
+  - path: data/officiel/historique_valeurs/ALM_ajuste.csv
+    sha256: 2407ba41cc5cae3f0857cd7488e611e6bb9f70505c6f38c5786003969caef434
+    bytes: 68601
+  - path: data/officiel/historique_valeurs/ARD_ajuste.csv
+    sha256: 76857cd006137bf00a0fa5e898f48c8bcd1b7eab2a4ed3a0cc625c34c1a8b534
+    bytes: 72057
+  - path: data/officiel/historique_valeurs/ATH_ajuste.csv
+    sha256: 0d2400a2e5fd3ca52797c0b0018709526c65ddb8e2a05988eac67ac33776d36c
+    bytes: 69968
+  - path: data/officiel/historique_valeurs/BAL_ajuste.csv
+    sha256: a7ac83f658c347b7909b15e0182b9716c1ef5bf55a5c06821ad68bc81c8cfe6a
+    bytes: 51043
+  - path: data/officiel/historique_valeurs/BCI_ajuste.csv
+    sha256: cb15fafe7abcd6ef7475ff2945187589b751665dd8b45c2a829c671b59a86842
+    bytes: 59563
+  - path: data/officiel/historique_valeurs/BOA_ajuste.csv
+    sha256: f76a90c52c9d72fb31c4a986e2653848923c1ff27a241012f81fed5b59142aa8
+    bytes: 85295
+  - path: data/officiel/historique_valeurs/CAP_ajuste.csv
+    sha256: 68d6970344f6c22fde16594007bd5de4469e54753810f8c2cc80ff15876ba374
+    bytes: 24335
+  - path: data/officiel/historique_valeurs/CDM_ajuste.csv
+    sha256: 0892d7e6c5df386ce2c9df82c008c1d1466431add42c33c24393b6ad71933948
+    bytes: 66962
+  - path: data/officiel/historique_valeurs/CFG_ajuste.csv
+    sha256: ecbb1ba5c28c6ed996ec1d4f92530052ac20b1905ca4692a1ac1ee64a2730dd2
+    bytes: 69835
+  - path: data/officiel/historique_valeurs/CMA_ajuste.csv
+    sha256: 0db70bbeac4afa86aad69ccc05e9d26110ad853c39722ef0c687e7c85f34a1e3
+    bytes: 73957
+  - path: data/officiel/historique_valeurs/CMG_ajuste.csv
+    sha256: 0baad02bcd13323c5726148378d8ef1332de4aa00eafa8735f2df2f7839a8e11
+    bytes: 48242
+  - path: data/officiel/historique_valeurs/CMT_ajuste.csv
+    sha256: 691ef4ec7f91462549ee13470c917a4a32d6a6b63d7d5a3cf70f7eed310ac8e7
+    bytes: 71952
+  - path: data/officiel/historique_valeurs/COL_ajuste.csv
+    sha256: 65140a54a3b896ac2bef272327dc452e4c55673516ceb039a8c4297f1bfb4f12
+    bytes: 66442
+  - path: data/officiel/historique_valeurs/CRS_ajuste.csv
+    sha256: 7afb7d82f7a6d576c01eefa806220ba7808e983e37db6d6bd4f527c0d4640ef5
+    bytes: 70245
+  - path: data/officiel/historique_valeurs/CTM_ajuste.csv
+    sha256: 17c07a9e91bb6b9ca60573234fb4a7b8b10109486ac848249fff3cdd723fe21e
+    bytes: 57566
+  - path: data/officiel/historique_valeurs/DHO_ajuste.csv
+    sha256: 9fbe77f71c74c3812745e9719bcd039cea94be1e8f8dcf81c0701aed3ab4f3a9
+    bytes: 73297
+  - path: data/officiel/historique_valeurs/DIS_ajuste.csv
+    sha256: f3fca47afc53b54fc0aad42510d0f583a6700530a2c61478874ba2357a8150c0
+    bytes: 46824
+  - path: data/officiel/historique_valeurs/DLM_ajuste.csv
+    sha256: 00a168f8d2b9c668cd90c27fc3448c2dedc53c1cf3c8e102e44928cb9ef927bc
+    bytes: 56376
+  - path: data/officiel/historique_valeurs/DRI_ajuste.csv
+    sha256: f7825ab6b36d87c2007f5f80d67c0cc741bd4c593ceb6a897450d221544b4620
+    bytes: 55799
+  - path: data/officiel/historique_valeurs/DWY_ajuste.csv
+    sha256: 8d7a734e39b9ae74caf39429b6a6c4d55e3cdd57690edad3736cfe67a00a81bd
+    bytes: 61078
+  - path: data/officiel/historique_valeurs/DYT_ajuste.csv
+    sha256: 54a46b8f170b7ba54466bb427918911dc4120abf727a0f8c19102d3ea74ea451
+    bytes: 74200
+  - path: data/officiel/historique_valeurs/EQD_ajuste.csv
+    sha256: 29968027f83f2331b7396a3e5a63d724a8fad00d2f948d3747075506ff062a91
+    bytes: 54924
+  - path: data/officiel/historique_valeurs/FBR_ajuste.csv
+    sha256: 721963d57611a8b185c656b58739fadbf5c821a8ab26d5ab7f56cd3ca25816b0
+    bytes: 72794
+  - path: data/officiel/historique_valeurs/GAZ_ajuste.csv
+    sha256: 61c58f17d43fc7dbbfb13acb15f9e128dd81186e4ca76b6adea79b99d24f6c52
+    bytes: 67580
+  - path: data/officiel/historique_valeurs/GTM_ajuste.csv
+    sha256: cf1142a2bffd4227260249a8554c09d526dd466485b3cd2254601506ddb3c84f
+    bytes: 22570
+  - path: data/officiel/historique_valeurs/HPS_ajuste.csv
+    sha256: 4769c321202f73cf4371bee394ce12aa8a9c871e1d2f45c7c8566a72ae40fdb4
+    bytes: 62254
+  - path: data/officiel/historique_valeurs/IBC_ajuste.csv
+    sha256: 0237a686eca9e77f70611c020e8321082ee3a7f72953df1556eb7aa492c199f4
+    bytes: 65220
+  - path: data/officiel/historique_valeurs/IMO_ajuste.csv
+    sha256: 3c841dad10c880b21d716ec7c22545a4ecca331b0938e8f5194901614279fbc8
+    bytes: 73557
+  - path: data/officiel/historique_valeurs/INV_ajuste.csv
+    sha256: edfeb743cd8566ad9a5e7d1a5a5b7012d421ff50dff7266d97aec2e05262764c
+    bytes: 61264
+  - path: data/officiel/historique_valeurs/JET_ajuste.csv
+    sha256: a7310c43fd4aa50ff78e49008153b32bbf7e1d33c2d215b59de2eeed5854b7ca
+    bytes: 73422
+  - path: data/officiel/historique_valeurs/LBG_ajuste.csv
+    sha256: 5e3d64e11cb0e0e08558248b48c777853fad378c7a5304d4df1921c52bf4f0e3
+    bytes: 495
+  - path: data/officiel/historique_valeurs/LES_ajuste.csv
+    sha256: 95ea090ef27d99887968fc943cd04aadf968137908b3ea5f62f2cb399f1ebf15
+    bytes: 67187
+  - path: data/officiel/historique_valeurs/LHM_ajuste.csv
+    sha256: 00242a9ca89b24ae637456db794ad9745e2147c504d3eba731388d80c6a215fc
+    bytes: 70990
+  - path: data/officiel/historique_valeurs/LPH_ajuste.csv
+    sha256: 801e973abd8f2ecc37d6a7c95a02b80464dc5182ce4e379e285d5e12e1fafae5
+    bytes: 1948
+  - path: data/officiel/historique_valeurs/M2M_ajuste.csv
+    sha256: 3b4930b22a3e43509b7b4a314943e9f044ad25a4a310d2f0b06efe1b25a591ff
+    bytes: 60154
+  - path: data/officiel/historique_valeurs/MAB_ajuste.csv
+    sha256: 38d36b48e2f212ac6baa550a68bba98226b5429582a25e939961606d946e20a8
+    bytes: 55091
+  - path: data/officiel/historique_valeurs/MDP_ajuste.csv
+    sha256: 62e408cb9586edb165a3acaf4bafbd732dc299fbb6a461532c132d5a6081826b
+    bytes: 70332
+  - path: data/officiel/historique_valeurs/MIC_ajuste.csv
+    sha256: 6158947e2b0db3d57213d11f35f98f9163bd3dd3507ef80765a34398234097de
+    bytes: 61231
+  - path: data/officiel/historique_valeurs/MLE_ajuste.csv
+    sha256: acea266125e1b6dea1bddef60cf61342dab253320da6fd977c913266cca6f291
+    bytes: 58861
+  - path: data/officiel/historique_valeurs/MOX_ajuste.csv
+    sha256: 748bc040a01a4b2ef62cadccaeb9a503bef1294efbe1404b7458b2888dc6ca57
+    bytes: 64546
+  - path: data/officiel/historique_valeurs/MSA_ajuste.csv
+    sha256: bbc7628242b0c0e2345555c324294bc116db2c243122c5a9b452ddbd18be346f
+    bytes: 77155
+  - path: data/officiel/historique_valeurs/MUT_ajuste.csv
+    sha256: 5b6b43b082d3fea79e0cd72957bc4117c0aeba43ebfaccd26fe2dfcb09213b1c
+    bytes: 72584
+  - path: data/officiel/historique_valeurs/NEJ_ajuste.csv
+    sha256: c8b58fb137e77d3abd2eaeb239968f5ea0a9118879d92f0802dd9cdd47d34f33
+    bytes: 52369
+  - path: data/officiel/historique_valeurs/NKL_ajuste.csv
+    sha256: ad020e01d72bb7021e122aa92583aede41e10c8ff41d7dfb38f136c9f64d73e5
+    bytes: 65449
+  - path: data/officiel/historique_valeurs/NRJ_ajuste.csv
+    sha256: cd9f523945be81996a8284e03a1e9a999e7a8b0f1936eedcab0c784d90638c7f
+    bytes: 2682
+  - path: data/officiel/historique_valeurs/PRO_ajuste.csv
+    sha256: efc716db699e327e15422f24196815f46756bb499fa8e4fefcbb9bd24d6c8d95
+    bytes: 54772
+  - path: data/officiel/historique_valeurs/RDS_ajuste.csv
+    sha256: 53f5096e30879b5806525350f75800cd79d610872550ce6c938a561382d44ffa
+    bytes: 80749
+  - path: data/officiel/historique_valeurs/REB_ajuste.csv
+    sha256: 9e77179341cde8901d9469c58cab11da10a2107bb44a36a351df30ed349974ec
+    bytes: 58997
+  - path: data/officiel/historique_valeurs/RIS_ajuste.csv
+    sha256: 73f670b50e507561dbd71701cae8b100d3fd6f89fe47269068628063bfad4353
+    bytes: 65510
+  - path: data/officiel/historique_valeurs/S2M_ajuste.csv
+    sha256: b9170ec0e2d86100aeba443f95e9a80187fa7f0d90597cf3a5e972fe0bc4256b
+    bytes: 66078
+  - path: data/officiel/historique_valeurs/SAH_ajuste.csv
+    sha256: 3d92735de04506285c6acadebe4b0b608c852cd1acc602caa8b9c2512958a1ce
+    bytes: 63111
+  - path: data/officiel/historique_valeurs/SAM_ajuste.csv
+    sha256: a7c026baf1b67452a711f1fb796c9107d49b180d1321e48c008131b3c759f279
+    bytes: 43149
+  - path: data/officiel/historique_valeurs/SBM_ajuste.csv
+    sha256: 07bc0abbad2f95b5078fa74a09071e87940a7429559c88b95ec69da4d163fdb3
+    bytes: 77402
+  - path: data/officiel/historique_valeurs/SID_ajuste.csv
+    sha256: d5fac48c6ea63a96cd706c659221cc0bd64cafc9d5b7e1358cfac304926a566a
+    bytes: 64793
+  - path: data/officiel/historique_valeurs/SLF_ajuste.csv
+    sha256: aa26ede9b4c2be1eca318a8158b05e2c53f4f8500f99066ace8487f8d49a9df9
+    bytes: 58948
+  - path: data/officiel/historique_valeurs/SMI_ajuste.csv
+    sha256: 043219b39026c5ae74682b65d422b5cb12a294838ad96afebbff70b051cf2f5e
+    bytes: 61381
+  - path: data/officiel/historique_valeurs/SNA_ajuste.csv
+    sha256: 32fe704ce56e5aac82a5f4ed5417122e2dfa206012158833641db489a58a255e
+    bytes: 78705
+  - path: data/officiel/historique_valeurs/SNP_ajuste.csv
+    sha256: 5a95aa0ba931941df53659885bd6449ef8f6e1c09598259f8087b5775dc3e503
+    bytes: 61895
+  - path: data/officiel/historique_valeurs/SOT_ajuste.csv
+    sha256: fe881550ea890a828dab9aaef4110316fecf8069cb440fce771695f0bdf2efaa
+    bytes: 63515
+  - path: data/officiel/historique_valeurs/SRM_ajuste.csv
+    sha256: d31ec4e7a85a675da75e0b0c3846fee3d134d395b4732e20f32d2ad8a172ffdc
+    bytes: 71978
+  - path: data/officiel/historique_valeurs/STR_ajuste.csv
+    sha256: 3fbecfa10fb188693aaa80ef30369e7dc17b5030c7819c2f1e29eb3752610b74
+    bytes: 72553
+  - path: data/officiel/historique_valeurs/T2S_ajuste.csv
+    sha256: 347a032091d41cd31f73d694e4c01e1d1cf6bb98402d3017d6a6d171d581c5f1
+    bytes: 10875
+  - path: data/officiel/historique_valeurs/TGC_ajuste.csv
+    sha256: 06b6f63d3e02786ac42ae66ccc753baee4e9d1d6f7f1dbc66df3e40bdb1f88d1
+    bytes: 78231
+  - path: data/officiel/historique_valeurs/TMA_ajuste.csv
+    sha256: 3ce16c642e62705a3180e108accb3a7926ad9801e0f0ccc77a8715ec483c306b
+    bytes: 82042
+  - path: data/officiel/historique_valeurs/TQM_ajuste.csv
+    sha256: 3b7346aa019535e888a69c5d366dc0244f315cc961a0bd2fdf52addf3a4f28ef
+    bytes: 70971
+  - path: data/officiel/historique_valeurs/UMR_ajuste.csv
+    sha256: 856c748f6a5587f2134c2ab16d55829a3d7ecded7f4fda16d87f9f942027bd49
+    bytes: 49630
+  - path: data/officiel/historique_valeurs/VCN_ajuste.csv
+    sha256: b5f973604ab13d31f95dbbba4a579127799adbd1cf5f031bfdb0893e6ce21f44
+    bytes: 32538
+  - path: data/officiel/historique_valeurs/WAA_ajuste.csv
+    sha256: 4a379cf2c903ec2c1617c22f73bd886f6ed58190108a3779fb555d228ad1294b
+    bytes: 67588
+  - path: data/officiel/historique_valeurs/ZDJ_ajuste.csv
+    sha256: 4481e10c1a8e9cbfa41cbe73e9f4e440651bdffa9f8032c61b4d8188915de106
+    bytes: 56804
 oxford:
   url: https://raw.githubusercontent.com/BOBMSH/Regime-Aware-Deep-Learning-for-Volatility-Forecasting-with-Uncertainty-Quantification/4b28a5486ced09dc581ddf3880e9e99a4cb3070b
   files:

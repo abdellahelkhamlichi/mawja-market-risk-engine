@@ -55,7 +55,10 @@ def spread(shock: dict[str, float], cov: pd.DataFrame) -> pd.Series:
 
 
 def doubt(known: list[str], cov: pd.DataFrame, w: pd.Series, days: int) -> float:
-    """Standard deviation, over `days` days, of what the known positions do not say about the portfolio."""
+    """Standard deviation, over `days` days, of what the known positions do not say about the portfolio.
+
+    `cov` is the one of the bad days, like the guess itself: on calm days, the rest moves less than it does when it matters.
+    """
     rest = [c for c in cov.columns if c not in known]
     a, b, c = cov.loc[rest, rest].to_numpy(), cov.loc[rest, known].to_numpy(), cov.loc[known, known].to_numpy()
     left, x = a - b @ np.linalg.solve(c, b.T), w.reindex(rest).to_numpy()

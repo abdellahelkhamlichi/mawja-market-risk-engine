@@ -63,11 +63,10 @@ def masi() -> pd.Series:
     return pd.concat([a.loc[a.index < b.index[0]], b])
 
 
-@lru_cache
-def casablanca_prices() -> pd.DataFrame:
-    """Eight shares on the days of the index. A day without a trade keeps the last price: `traded` says which days are real."""
+def shares(names: tuple[str, ...]) -> pd.DataFrame:
+    """Shares of Casablanca on the days of the index: the long file, then the official one."""
     out = {}
-    for t in settings()["portfolios"]["casablanca"]["weights"]:
+    for t in names:
         a, b = _long(t), _official(t)
         a = a.loc[a.index <= SWITCH]
         start = b.index[b.index >= a.index[-1]][0]
@@ -77,9 +76,47 @@ def casablanca_prices() -> pd.DataFrame:
     return pd.DataFrame(out).reindex(days[days >= "2012-03-26"])
 
 
+@lru_cache
+def casablanca_prices() -> pd.DataFrame:
+    """The eight shares. A day without a trade is empty here, and keeps the last price in `returns`."""
+    return shares(tuple(settings()["portfolios"]["casablanca"]["weights"]))
+
+
+def many_shares() -> pd.DataFrame:
+    """The most traded shares of the official file, by money traded in its first 250 days, those already used left out."""
+    rule = settings()["second_test"]
+    used = {*settings()["portfolios"]["casablanca"]["weights"], *rule["quiet_shares"]}
+    prices, money = {}, {}
+    for f in sorted(path("casablanca_official", "").glob("*_ajuste.csv")):
+        t = f.name.removesuffix("_ajuste.csv")
+        d = pd.read_csv(f)
+        if t in used or len(d) < 700:
+            continue
+        d.index = pd.to_datetime(d["seance"], dayfirst=True)
+        prices[t] = pd.to_numeric(d["dernierCours"], errors="coerce").where(lambda p: p > 0).dropna().sort_index()
+        money[t] = pd.to_numeric(d["volumeEchanges"], errors="coerce").sort_index().iloc[:250].sum()
+    keep = sorted(money, key=money.get, reverse=True)[:rule["many_shares"]]
+    days = masi().index
+    return pd.DataFrame({t: prices[t] for t in keep}).reindex(days[days >= SWITCH])
+
+
+@lru_cache
+def prices(portfolio: str) -> pd.DataFrame:
+    """`world`, `casablanca`, and the three of the second test: `funds`, `quiet`, `many`."""
+    rule = settings()["second_test"]
+    if portfolio == "world":
+        return world_prices()
+    if portfolio == "funds":
+        return pd.DataFrame({t: _bars(t)["close"] for t in rule["funds"]}).loc["2007-04-11":].dropna()
+    table = {"casablanca": casablanca_prices, "quiet": lambda: shares(tuple(rule["quiet_shares"])), "many": many_shares}[portfolio]()
+    return table.ffill().dropna()
+
+
 def returns(portfolio: str) -> pd.DataFrame:
-    prices = world_prices() if portfolio == "world" else casablanca_prices().ffill().dropna()
-    return prices.pct_change().iloc[1:]
+    r = prices(portfolio).pct_change().iloc[1:]
+    if portfolio in ("world", "funds"):
+        return r
+    return r.where(r.abs() < 0.25, 0.0)          # the exchange stops a share at 10%: more than 25% is a split or a repayment, not a move
 
 
 def traded() -> pd.DataFrame:
@@ -87,7 +124,10 @@ def traded() -> pd.DataFrame:
 
 
 def weights(portfolio: str) -> pd.Series:
-    return pd.Series(settings()["portfolios"][portfolio]["weights"], dtype=float)
+    if portfolio in settings()["portfolios"]:
+        return pd.Series(settings()["portfolios"][portfolio]["weights"], dtype=float)
+    names = prices(portfolio).columns
+    return pd.Series(1 / len(names), names)
 
 
 @lru_cache

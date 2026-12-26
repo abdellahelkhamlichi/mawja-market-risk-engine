@@ -44,8 +44,33 @@ def sources() -> dict:
             "funds_first": str(a.index[0].date()), "index_first": str(q.index[0].date())}
 
 
+def corrected() -> None:
+    """The two parts that were corrected after the first test, on the same days. Not blind any more."""
+    folder = EVIDENCE / "corrected"
+    p = settings()["periods"]
+    d = backtests.replay("casablanca", "2013-01-01", "2026-12-18")
+    _daily(folder, "casablanca_shares", d)
+    _save(folder, "casablanca_shares", backtests.judge(d))
+    e = stress.run(p["test"][0], str((pd.Timestamp(p["later"][1]) - pd.Timedelta(days=32)).date()))
+    _save(folder, "stress", {"events": e.to_dict("records"), "summary": stress.summary(e), "range": stress.inside(e)})
+
+
+def second() -> None:
+    """Portfolios never opened before the second freeze."""
+    folder = EVIDENCE / "second"
+    for name, first in (("funds", "2008-04-10"), ("quiet", "2013-01-01"), ("many", "2024-01-01")):
+        d = backtests.replay(name, first, "2026-12-18")
+        _daily(folder, name, d)
+        _save(folder, name, backtests.judge(d))
+    e = stress.run("2008-04-10", "2026-05-05", settings()["second_test"]["driver"], "funds")
+    _save(folder, "stress", {"events": e.to_dict("records"), "summary": stress.summary(e), "range": stress.inside(e)})
+    _save(folder, "portfolios", {k: list(data.returns(k).columns) for k in ("funds", "quiet", "many")})
+
+
 def run(part: str, say=print) -> None:
-    """`design` uses the years before 2013 only. `test` opens the rest."""
+    """`design` uses the years before 2013 only, `test` opens the rest; then `corrected` and `second`."""
+    if part in ("corrected", "second"):
+        return {"corrected": corrected, "second": second}[part]()
     p = settings()["periods"]
     folder = EVIDENCE / part
     first, last = p["design"] if part == "design" else (p["test"][0], p["later"][1])

@@ -30,3 +30,9 @@ allocation:
   trade: 0.20                  # at most this share of the portfolio changes hands each month
   ceiling: 0.015               # ES of a day never above this share of the value, when it is possible
   cost: 0.0005                 # paid on each amount bought or sold
+
+second_test:                   # portfolios never opened before the second freeze
+  funds: [IWM, QQQ, XLE, XLF, XLU, XLV, AGG, SHY, SLV, USO]        # equal weights
+  driver: IWM
+  quiet_shares: [CMA, COL, CRS, M2M]                               # Casablanca, equal weights, rarely traded
+  many_shares: 20              # Casablanca, the most traded of the first 250 days of the official file, the twelve shares already used left out

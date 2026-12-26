@@ -76,3 +76,42 @@ Decisions:
 The last months, 8 June to 20 November 2026, are given apart: 117 days are too few to conclude.
 
 If an expectation fails, the results say so. If the program is corrected afterwards, the corrected results are given next to the first ones and are not called blind.
+
+---
+
+# Second test
+
+Written after the first one, and committed with the corrected program before any forecast was made on the new portfolios.
+
+## Why
+
+The first test (`artifacts/evidence/test`, tag `freeze`) found two defects.
+
+1. **Casablanca, eight shares.** The number of days beyond the VaR was right, 35 for 34 expected, and the forecast was bad all the same: on average a VaR of 3.7% where one
+   method after another says 2.1%, and a much worse score. Cosumar did not move on two days out of three in 2012 to 2014. The volatility model took these still days for
+   calm, and every small move after them for a storm. Now a position that often stands still brings no news on the days it does not move.
+   The count test alone would have let this through.
+2. **Range around a stress test.** 21 losses out of 28 fell in the 90% range. The guess used the links of the bad days, the doubt around it those of the last days,
+   which are calmer. Both now come from the bad days.
+
+The bunching test also refused the main method on the world mix (p = 0.040, limit 0.05). Two pairs of days in thirteen years make the difference: June 2013 and April 2025.
+Nothing was changed for this.
+
+## Portfolios
+
+| Name | What | Days of forecast |
+|---|---|---|
+| `funds` | ten other funds listed in New York, equal weights, among them energy, banks, silver and oil | April 2008 to June 2026 |
+| `quiet` | four shares of Casablanca that stand still on 29% to 48% of the days | March 2013 to December 2026 |
+| `many` | the twenty most traded other shares of Casablanca, chosen on the money traded in the first 250 days of the file | December 2024 to December 2026 |
+
+The crises are the same as in the first test, so this is not a new history. The positions are new. Before the freeze, the files were checked for holes, days without a
+move, and moves larger than the exchange allows; one was found (CMT, 16 September 2026, halved), and such moves now count as operations on the share, not as losses.
+
+## Expectations
+
+1. On each portfolio, the main method passes the count test and the size test at 5%.
+2. On each portfolio, its score is not significantly worse than that of `filtered`, a method that never looks at the positions one by one. This is the comparison that
+   shows the first defect.
+3. On `funds`, it passes the bunching test.
+4. With small American shares (IWM) as the driver, at least 80% of the losses fall in the 90% range.

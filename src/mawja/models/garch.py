@@ -2,6 +2,8 @@
 
     variance tomorrow = omega + (alpha + gamma if today is a fall) * today squared + beta * variance today
 
+A share that did not move brings no news: its variance stays where it is until it moves again. This is used for positions that stand still often.
+
 Written with numba so that thousands of fits on past data only take seconds. The mean is taken as zero, as usual at one day.
 The tests compare the fits with the `arch` package.
 """
@@ -31,13 +33,13 @@ class Garch:
 
 
 @njit(cache=True)
-def _filter(r, omega, alpha, gamma, beta, start):
+def _filter(r, idle, omega, alpha, gamma, beta, start):
     n = len(r)
     v = np.empty(n + 1)
     v[0] = start
     for t in range(n):
         e = r[t] * r[t]
-        v[t + 1] = omega + (alpha + (gamma if r[t] < 0 else 0.0)) * e + beta * v[t]
+        v[t + 1] = v[t] if idle[t] else omega + (alpha + (gamma if r[t] < 0 else 0.0)) * e + beta * v[t]
     return v
 
 
@@ -60,7 +62,7 @@ def _unpack(x, s2, leverage, student):
 
 
 @njit(cache=True)
-def _nll(x, r, s2, start, leverage, student):
+def _nll(x, r, idle, s2, start, leverage, student):
     for i in range(len(x)):
         if abs(x[i]) > 30:
             return 1e12
@@ -74,11 +76,15 @@ def _nll(x, r, s2, start, leverage, student):
     if student:
         c = lgamma((nu + 1) / 2) - lgamma(nu / 2) - 0.5 * np.log(np.pi * (nu - 2))
         for t in range(len(r)):
+            if idle[t]:
+                continue
             e = r[t] * r[t]
             out -= c - 0.5 * np.log(v) - (nu + 1) / 2 * np.log(1 + e / (v * (nu - 2)))
             v = omega + (alpha + (gamma if r[t] < 0 else 0.0)) * e + beta * v
     else:
         for t in range(len(r)):
+            if idle[t]:
+                continue
             e = r[t] * r[t]
             out += 0.5 * (np.log(2 * np.pi) + np.log(v) + e / v)
             v = omega + (alpha + (gamma if r[t] < 0 else 0.0)) * e + beta * v
@@ -86,7 +92,7 @@ def _nll(x, r, s2, start, leverage, student):
 
 
 @njit(cache=True)
-def _simplex(x0, r, s2, start, leverage, student, step, rounds):
+def _simplex(x0, r, idle, s2, start, leverage, student, step, rounds):
     """Nelder-Mead."""
     n = len(x0)
     pts = np.empty((n + 1, n))
@@ -95,7 +101,7 @@ def _simplex(x0, r, s2, start, leverage, student, step, rounds):
         pts[i] = x0
         if i > 0:
             pts[i, i - 1] += step
-        val[i] = _nll(pts[i], r, s2, start, leverage, student)
+        val[i] = _nll(pts[i], r, idle, s2, start, leverage, student)
     for _ in range(rounds):
         o = np.argsort(val)
         pts, val = pts[o].copy(), val[o].copy()
@@ -105,10 +111,10 @@ def _simplex(x0, r, s2, start, leverage, student, step, rounds):
         for i in range(n):
             mid += pts[i] / n
         a = mid + (mid - pts[n])
-        fa = _nll(a, r, s2, start, leverage, student)
+        fa = _nll(a, r, idle, s2, start, leverage, student)
         if fa < val[0]:
             b = mid + 2 * (mid - pts[n])
-            fb = _nll(b, r, s2, start, leverage, student)
+            fb = _nll(b, r, idle, s2, start, leverage, student)
             if fb < fa:
                 pts[n], val[n] = b, fb
             else:
@@ -117,13 +123,13 @@ def _simplex(x0, r, s2, start, leverage, student, step, rounds):
             pts[n], val[n] = a, fa
         else:
             b = mid + 0.5 * (a - mid) if fa < val[n] else mid + 0.5 * (pts[n] - mid)
-            fb = _nll(b, r, s2, start, leverage, student)
+            fb = _nll(b, r, idle, s2, start, leverage, student)
             if fb < min(fa, val[n]):
                 pts[n], val[n] = b, fb
             else:
                 for i in range(1, n + 1):
                     pts[i] = pts[0] + 0.5 * (pts[i] - pts[0])
-                    val[i] = _nll(pts[i], r, s2, start, leverage, student)
+                    val[i] = _nll(pts[i], r, idle, s2, start, leverage, student)
     i = np.argmin(val)
     return pts[i], val[i]
 
@@ -135,17 +141,27 @@ def backcast(r: np.ndarray) -> float:
     return float(max(np.sum(w * head) / w.sum(), 1e-12))
 
 
+OFTEN = 0.05             # a position is "often idle" when it stood still on more than this share of the days
+
+
+def idle_days(r: np.ndarray) -> np.ndarray:
+    still = r == 0
+    return still if still.mean() > OFTEN else np.zeros(len(r), bool)
+
+
 def fit(r: np.ndarray, leverage: bool = True, student: bool = True) -> Garch:
     """Most likely parameters for the returns given."""
     r = np.ascontiguousarray(r, dtype=float)
-    s2, start = float(max(np.mean(r**2), 1e-12)), backcast(r)
+    idle = idle_days(r)
+    s2, start = float(max(np.mean(r[~idle] ** 2), 1e-12)) if not idle.all() else 1e-12, backcast(r[~idle]) if not idle.all() else 1e-12
     x = np.array([4.0, -2.5, 0.0] + [0.0] * leverage + [1.8] * student)
     for step in (0.5, 0.15):
-        x, f = _simplex(x, r, s2, start, leverage, student, step, 700)
+        x, f = _simplex(x, r, idle, s2, start, leverage, student, step, 700)
     omega, alpha, gamma, beta, nu = _unpack(x, s2, leverage, student)
     return Garch(omega, alpha, gamma, beta, float(nu), start, -float(f))
 
 
 def variances(r: np.ndarray, g: Garch) -> np.ndarray:
     """Variance forecast for each day, and one more for tomorrow (the last value)."""
-    return _filter(np.ascontiguousarray(r, dtype=float), g.omega, g.alpha, g.gamma, g.beta, g.start)
+    r = np.ascontiguousarray(r, dtype=float)
+    return _filter(r, idle_days(r), g.omega, g.alpha, g.gamma, g.beta, g.start)
