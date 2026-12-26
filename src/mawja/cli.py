@@ -59,7 +59,8 @@ def study(part: Annotated[str, typer.Argument(help="design, test, corrected, sec
         typer.echo(p)
         pipeline.run(p, typer.echo)
         for r in pipeline.compare(p):
-            typer.echo(f"  {'same' if r['same'] else 'different, corrected since' if r['corrected_since'] else 'DIFFERENT'}  {r['file']}  (largest gap {r['gap']:.2g})")
+            word = "same" if r["same"] else "different, corrected since" if r["corrected_since"] else "DIFFERENT"
+            typer.echo(f"  {word}  {r['file']}  (largest gap {r['gap']:.2g})")
 
 
 @app.command()
