@@ -96,7 +96,7 @@ td:first-child,th:first-child{text-align:left;padding-left:0}th{color:var(--mute
 
 <section class="band" id="wrong"><div class="two">
 <div class="v"><h2 id="w0"></h2>
-<p>The method, the tests and the expected results were written in the public history of the code before the test years were opened. These are the ones that did not hold.</p>
+<p>The method, the tests and the expected results were written in the history of the code before the test years were opened. These are the ones that did not hold.</p>
 <ul id="fails" style="margin:0;padding-left:20px;display:grid;gap:10px;max-width:62ch"></ul></div>
 <div class="v"><h2>Before you use it</h2>
 <p>It looks one day ahead, for positions that are held. No options, no short positions, no cost of selling in a hurry.</p>
@@ -209,7 +209,7 @@ function words(){
     ["Leave when the sea gets rough",`Gain for the risk ${R.known.toFixed(2)} against ${R.hold.toFixed(2)} for doing nothing, within luck. Published with hindsight, the same rule would show ${R.hindsight.toFixed(2)}. Nobody can have that one.`]];
   for(const[a,b]of rows){const r=$("#ideas").insertRow();const x=r.insertCell(),y=r.insertCell();x.textContent=a;x.style.cssText="font-weight:800;width:34%;font-size:19px;line-height:1.2";y.textContent=b;y.style.textAlign="left"}
   for(const t of[`On the world mix, two pairs of bad days in a row, in June 2013 and April 2025, are one pair too many for the test (p = ${D.bunch}).`,"The same thing on ten other American funds.",`The range drawn around the stress test was too narrow: 21 losses of 28 inside, for 90% promised. After the correction, ${D.range.inside} of ${D.range.events} on another portfolio.`,
-    "The mix that loses least was expected to be as good for its risk as the plain one. It was worse.",`On shares that rarely trade, the limit is too low: passed on ${pc(D.quiet.share)} of the days. The program now warns when it sees one.`]){const l=document.createElement("li");l.textContent=t;$("#fails").append(l)}}
+    "The mix that loses least was expected to be as good for its risk as the plain one. It was worse.",`On shares that rarely trade, the limit is too low: passed on ${pc(D.quiet.share)} of the days. The program now warns when it sees one. On twenty others, the losses beyond the limit were larger than announced.`]){const l=document.createElement("li");l.textContent=t;$("#fails").append(l)}}
 function all(){C=colours();draw();markets();again();broken();events()}
 words();fall();$("#fall").oninput=fall;press();numbers();wall=target();all();
 let W=innerWidth;addEventListener("resize",()=>{if(innerWidth!==W){W=innerWidth;all()}});document.fonts&&document.fonts.ready.then(all);
