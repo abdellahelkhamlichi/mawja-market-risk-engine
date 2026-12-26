@@ -137,8 +137,9 @@ def compare(part: str) -> list[dict]:
     rows = []
     for f in sorted((AGAIN / part).glob("*.json")):
         kept = EVIDENCE / part / f.name
-        a, b = _numbers(json.loads(f.read_text())), _numbers(json.loads(kept.read_text()))
+        new, old = json.loads(f.read_text()), json.loads(kept.read_text())
+        a, b = _numbers(new), _numbers(old)
         gap = max((abs(a[k] - b[k]) for k in a.keys() & b.keys()), default=0.0)
         name = f"{part}/{f.stem}"                # p-values drawn by simulation move by a few thousandths from one version of scipy to the next
-        rows.append({"file": name, "gap": gap, "same": bool(a.keys() & b.keys()) and gap < 0.01, "corrected_since": name in CHANGED})
+        rows.append({"file": name, "gap": gap, "same": new == old or (bool(a.keys() & b.keys()) and gap < 0.01), "corrected_since": name in CHANGED})
     return rows
