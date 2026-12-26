@@ -1,0 +1,42 @@
+{
+ "funds": [
+  "IWM",
+  "QQQ",
+  "XLE",
+  "XLF",
+  "XLU",
+  "XLV",
+  "AGG",
+  "SHY",
+  "SLV",
+  "USO"
+ ],
+ "quiet": [
+  "CMA",
+  "COL",
+  "CRS",
+  "M2M"
+ ],
+ "many": [
+  "ADI",
+  "AKT",
+  "TGC",
+  "MSA",
+  "RDS",
+  "CFG",
+  "BOA",
+  "TQM",
+  "JET",
+  "LHM",
+  "HPS",
+  "CDM",
+  "SID",
+  "CMT",
+  "GAZ",
+  "MUT",
+  "ARD",
+  "RIS",
+  "LES",
+  "WAA"
+ ]
+}
