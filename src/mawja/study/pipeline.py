@@ -1,0 +1,91 @@
+"""Run the whole study and write the evidence: small files from which every published number is taken."""
+
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+
+import pandas as pd
+
+from mawja import data
+from mawja.config import EVIDENCE, settings
+from mawja.study import allocation, backtests, known_law, regimes, stress, volatility
+
+
+def _save(folder: Path, name: str, x) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{name}.json").write_text(json.dumps(x, indent=1, default=str) + "\n")
+
+
+def _daily(folder: Path, name: str, d: pd.DataFrame) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    x = d.copy()
+    for c in x.select_dtypes("float").columns:
+        x[c] = x[c].round(7)
+    x.to_parquet(folder / f"{name}.parquet", compression="zstd")
+
+
+def sources() -> dict:
+    """Do the copies of the same prices agree?"""
+    a, b = data.world_prices().loc[:"2026-06-05"], data.world_witness()
+    j = a.index.intersection(b.index)
+    gap = (a.loc[j].pct_change() - b.loc[j].pct_change()).abs().max().max()
+    long, off = data._long("MASI"), data.masi_official()
+    k = long.index.intersection(off.index)
+    d = (long[k] / off[k] - 1).abs()
+    q = data.masi_long()
+    m = q.index.intersection(long.index)
+    e = (q[m] / long[m] - 1).abs()
+    return {"funds_days_compared": len(j), "funds_largest_gap": float(gap), "index_days_compared": len(k), "index_days_apart": int((d > 5e-4).sum()),
+            "index_worst_day": str(d.idxmax().date()), "index_worst_gap": float(d.max()), "older_index_days_compared": len(m),
+            "older_index_days_apart": int((e > 5e-4).sum()), "older_index_worst_gap": float(e.max()),
+            "untraded": (~data.traded()).mean().round(4).to_dict(), "world_first": str(data.returns("world").index[0].date()),
+            "funds_first": str(a.index[0].date()), "index_first": str(q.index[0].date())}
+
+
+def run(part: str, say=print) -> None:
+    """`design` uses the years before 2013 only. `test` opens the rest."""
+    p = settings()["periods"]
+    folder = EVIDENCE / part
+    first, last = p["design"] if part == "design" else (p["test"][0], p["later"][1])
+    end = p["design"][1] if part == "design" else p["test"][1]
+    clock = time.time()
+
+    def step(name: str) -> None:
+        say(f"{time.time() - clock:6.0f} s  {name}")
+
+    if part == "design":
+        _save(folder, "known_law", known_law.run())
+        step("simulated markets")
+    d = backtests.world(first, last)
+    _daily(folder, "world", d)
+    _save(folder, "world", backtests.judge(d[d["day"] <= end]))
+    if last != end:
+        _save(folder, "world_later", backtests.judge(d[d["day"] > end], leaders=False))
+    step("world mix")
+    old = ("2004-01-01", "2012-12-31") if part == "design" else ("2013-01-01", "2022-02-28")
+    _save(folder, "markets", backtests.markets(*old).to_dict("records"))
+    step("world indices")
+    if part == "test":
+        _save(folder, "sources", sources())
+        for name, table in (("casablanca_index", backtests.index()), ("casablanca_shares", backtests.shares())):
+            _daily(folder, name, table)
+            _save(folder, name, backtests.judge(table))
+            step(name)
+    e = stress.run(first, str((pd.Timestamp(last) - pd.Timedelta(days=32)).date()))
+    _save(folder, "stress", {"events": e.to_dict("records"), "summary": stress.summary(e), "range": stress.inside(e)})
+    step("stress tests")
+    f, s = regimes.run(first, end)
+    _daily(folder, "regimes", f)
+    _save(folder, "regimes", s)
+    step("regimes")
+    g, o = allocation.run(first, end)
+    _daily(folder, "allocation", g)
+    _save(folder, "allocation", allocation.summary(g, o))
+    o.round(5).to_csv(folder / "orders.csv", index=False)
+    step("allocation")
+    m = volatility.markets(*old)
+    _save(folder, "volatility", m.to_dict("records"))
+    _save(folder, "news", [volatility.news(*old, delay=k) for k in (1, 7)])
+    step("volatility and news")

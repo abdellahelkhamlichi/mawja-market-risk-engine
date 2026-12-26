@@ -1,0 +1,32 @@
+# Everything that is a choice is here. The study reads this file; changing it changes the study.
+
+portfolios:
+  world:                       # nine funds listed in New York, prices adjusted for dividends
+    label: "World mix"
+    weights: {SPY: 0.25, EFA: 0.10, EEM: 0.05, IEF: 0.10, TLT: 0.10, LQD: 0.15, HYG: 0.10, GLD: 0.10, DBC: 0.05}
+  casablanca:                  # eight shares with at least 3,000 sessions since 2012, equal weights, prices without dividends
+    label: "Casablanca, eight shares"
+    weights: {ATW: 0.125, BCP: 0.125, IAM: 0.125, CSR: 0.125, CIH: 0.125, MNG: 0.125, ATL: 0.125, ADH: 0.125}
+
+periods:                       # days of forecast
+  design: ["2008-04-10", "2012-12-31"]
+  test: ["2013-01-02", "2026-06-05"]
+  later: ["2026-06-08", "2026-11-20"]
+
+names:
+  SPY: "American shares"
+  EFA: "Shares of other rich countries"
+  EEM: "Shares of emerging countries"
+  IEF: "American treasury bonds, 7 to 10 years"
+  TLT: "American treasury bonds, over 20 years"
+  LQD: "Company bonds, solid borrowers"
+  HYG: "Company bonds, fragile borrowers"
+  GLD: "Gold"
+  DBC: "Raw materials"
+
+allocation:
+  low: 0.02                    # least and most of each position
+  high: 0.30
+  trade: 0.20                  # at most this share of the portfolio changes hands each month
+  ceiling: 0.015               # ES of a day never above this share of the value, when it is possible
+  cost: 0.0005                 # paid on each amount bought or sold

@@ -1,0 +1,118 @@
+# Public files, pinned by commit and by SHA-256. Nothing is redistributed here.
+etf:
+  url: https://media.githubusercontent.com/media/MosesRahnama/Alts-ETL-Analytics-Project/fe5dd265983be4e79d2f526d22d1a0496d736db7
+  files:
+  - path: data/public_markets/sources/raw__equity__YF_SPY.parquet
+    sha256: 75e0cff5ec35e3cd59a47341f2d0ecd8de6c920e9078eafb1db982b77a42b283
+    bytes: 448013
+  - path: data/public_markets/sources/raw__equity__YF_EFA.parquet
+    sha256: ad63a5227818c62e5f3054c67a2077a1743b9256497eb4d38f9fd2d9f7923d4e
+    bytes: 327751
+  - path: data/public_markets/sources/raw__equity__YF_EEM.parquet
+    sha256: 7c9271bd2e1c7d567e74796a352d1f263f00a676746ad450d32f604b2cf3e864
+    bytes: 308358
+  - path: data/public_markets/sources/raw__equity__YF_IEF.parquet
+    sha256: 2ba0393f94c8b67a15475b60f88b65313022690c8c0b967b8a91ed602002a2d3
+    bytes: 310847
+  - path: data/public_markets/sources/raw__equity__YF_TLT.parquet
+    sha256: c49f7986c5bdbeba7f104a04a3ef3bf79128aba5c0952b27dc48f222d381a763
+    bytes: 316482
+  - path: data/public_markets/sources/raw__equity__YF_LQD.parquet
+    sha256: 2416fdcff1157f6791feaab8f1c7bd87b3280fe744b8f13e5c0094fc855bb6ab
+    bytes: 312183
+  - path: data/public_markets/sources/raw__equity__YF_HYG.parquet
+    sha256: 7585a586cd9ec05f5cf3ef266e597cab886513c29afd3cb1d2a1104728d8312a
+    bytes: 253752
+  - path: data/public_markets/sources/raw__equity__YF_GLD.parquet
+    sha256: 79fbf8b9e38cc537345ffa4615c895b2ae62d87fbd212db0dc25a9e5db02193f
+    bytes: 228254
+  - path: data/public_markets/sources/raw__equity__YF_DBC.parquet
+    sha256: 0838b3acebf32b74bda9949f9dfeef39f8359e19f8fe84da41abd5e04e75fa3b
+    bytes: 254237
+etf_witness:
+  url: https://raw.githubusercontent.com/Akhairnar313/NLA-based-Quant-Toolkit-Yield-Curves-Portfolio-Risk/451126bee10534344289cc87b260f0e3796e932a
+  files:
+  - path: data/prices.csv
+    sha256: b0d613b164cb64d036a4e066164e04cd8512135ee90bad81991c3263104dd4a8
+    bytes: 222407
+masi_long:
+  url: https://raw.githubusercontent.com/mehdiess44/masi_quant_risk_engine/fa7cf4e6292b07ded8b80703c66297d9aac43e03
+  files:
+  - path: data/masi_historique.csv
+    sha256: 9816c006f06d5613709794649f4c777b01c1ac17290201f1878b5322cfd8218e
+    bytes: 356279
+casablanca_long:
+  url: https://raw.githubusercontent.com/leader3348/moroccan-stock-market-project/0ec9c63b91a62bc7ff7d3ccb05716aba276c530b
+  files:
+  - path: data/raw/index/MASI.csv
+    sha256: 4348e45a45fb16313f6ce11fa8916349cb0839494401d1a9c63135abacea5c93
+    bytes: 179258
+  - path: data/raw/stock/ATW.csv
+    sha256: 0f522c4c38951380a29a1e0ef0761dff16eacd39a71984f33e6c35eab447c6e1
+    bytes: 165597
+  - path: data/raw/stock/BCP.csv
+    sha256: 97328a5379090e5fe531d7bef9e81c040b944beee0191a7e4d44d25ad5a62a86
+    bytes: 160365
+  - path: data/raw/stock/IAM.csv
+    sha256: 3cfc7396a449d105cb4506b63e68a9b05278dc5e216d0ea42a772e3abf1cd419
+    bytes: 161852
+  - path: data/raw/stock/CSR.csv
+    sha256: b325a6b6865c2aea84f1fa2d7b787bd9d9227d19af168be460dcdf4caea5c421
+    bytes: 154199
+  - path: data/raw/stock/CIH.csv
+    sha256: 0020bc27d6916a308533432a2d313dcca0c812ce68ae7d3730241b67e25190f6
+    bytes: 224475
+  - path: data/raw/stock/MNG.csv
+    sha256: e98a770917bd2c5bbedb2547ab8f901e827467c758a9918a159c974ee0cc079e
+    bytes: 190214
+  - path: data/raw/stock/ATL.csv
+    sha256: 611c6791e7f2d44de8cafdaf6a20e300024f85a055ec9a4f8ddc06691740c6a2
+    bytes: 158564
+  - path: data/raw/stock/ADH.csv
+    sha256: f3907c1e6ca8072985ab7270d0e846a3c250ceda859e342885752cb67c2a6c31
+    bytes: 158515
+casablanca_official:
+  url: https://raw.githubusercontent.com/elouaragli/bourse-officielle/9a9aa7cb23033aaa9fd6ce37cbe3a38d9870d1c4
+  files:
+  - path: data/officiel/indices/MASI_historique.csv
+    sha256: e742b7aa3fea9d53b6306ab345cd5a1c0c9c645603347ddc32102684c281cd15
+    bytes: 41704
+  - path: data/officiel/historique_valeurs/ATW_ajuste.csv
+    sha256: 5bccdecdb3c487bb95833f0daa4bc27e00c38f88a2183413fd8e600166b87dc8
+    bytes: 79074
+  - path: data/officiel/historique_valeurs/BCP_ajuste.csv
+    sha256: 17d36c4bea6bae8b08853c4fee975f6fdb9ec97e3a1d24e22e665c3af566446c
+    bytes: 66551
+  - path: data/officiel/historique_valeurs/IAM_ajuste.csv
+    sha256: a4fbcb1b2177c9395dd362de3796907f939e396c2e7afde552d7bd303d4ca18b
+    bytes: 82442
+  - path: data/officiel/historique_valeurs/CSR_ajuste.csv
+    sha256: 38e220543ffb040106b51d868164b4603166d83c3850ccfb606b7d306e6dc81b
+    bytes: 69449
+  - path: data/officiel/historique_valeurs/CIH_ajuste.csv
+    sha256: 3f4d3f9f3dd26534b5316184fc0122df3ae026129cb8f7b9c8abb82e183eebe4
+    bytes: 72802
+  - path: data/officiel/historique_valeurs/MNG_ajuste.csv
+    sha256: 1a3f0642458349c519a9a397bd5faf0c1c0c56c962ad565a73d8816eb0b98a20
+    bytes: 67472
+  - path: data/officiel/historique_valeurs/ATL_ajuste.csv
+    sha256: 3be8cafd9f5af930b3d8e3e6670688d054e6ee750a53dce459b8260738ec2d35
+    bytes: 71320
+  - path: data/officiel/historique_valeurs/ADH_ajuste.csv
+    sha256: 1b47b4aa5d2de1c9da9e09c59e07a099bd708149dd8e2d44dd5e211d8a80157e
+    bytes: 81536
+oxford:
+  url: https://raw.githubusercontent.com/BOBMSH/Regime-Aware-Deep-Learning-for-Volatility-Forecasting-with-Uncertainty-Quantification/4b28a5486ced09dc581ddf3880e9e99a4cb3070b
+  files:
+  - path: Code/data/raw/oxfordman/oxfordmanrealizedvolatilityindices.csv
+    sha256: 94ba808f56301d2d463e3b111fdcce469808f098350a4281c09584457957f8aa
+    bytes: 57237569
+  - path: Code/data/raw/yfinance/VIX.parquet
+    sha256: 2d3dc368a338f95dbf98e37a54b86241ba2afb7d7ae9d690dc61a55160add798
+    bytes: 176659
+news:
+  url: https://raw.githubusercontent.com/zhoudanxie/sentiment-and-uncertainty-about-regulation/3ae773c4258c087ec561f38523d6a6969fc2dfdb
+  files:
+  - path: data/raw_data/Shapiro_news_sentiment_data.xlsx
+    sha256: eccf2c3151793e26802c644cb2fa98cdd2fa57f456177c9e5c5b62ed81755f00
+    bytes: 406542

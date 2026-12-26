@@ -1,0 +1,116 @@
+{
+ "power": [
+  {
+   "forecast": "true",
+   "days": 250,
+   "count": 0.0885,
+   "shortfall": 0.067,
+   "not_green": 0.116,
+   "red": 0.0
+  },
+  {
+   "forecast": "10% too low",
+   "days": 250,
+   "count": 0.104,
+   "shortfall": 0.277,
+   "not_green": 0.326,
+   "red": 0.0065
+  },
+  {
+   "forecast": "20% too low",
+   "days": 250,
+   "count": 0.357,
+   "shortfall": 0.7175,
+   "not_green": 0.684,
+   "red": 0.071
+  },
+  {
+   "forecast": "30% too low",
+   "days": 250,
+   "count": 0.762,
+   "shortfall": 0.9645,
+   "not_green": 0.927,
+   "red": 0.361
+  },
+  {
+   "forecast": "bell curve",
+   "days": 250,
+   "count": 0.1125,
+   "shortfall": 0.1425,
+   "not_green": 0.3045,
+   "red": 0.005
+  },
+  {
+   "forecast": "true",
+   "days": 3300,
+   "count": 0.052,
+   "shortfall": 0.06,
+   "not_green": NaN,
+   "red": NaN
+  },
+  {
+   "forecast": "10% too low",
+   "days": 3300,
+   "count": 0.772,
+   "shortfall": 0.956,
+   "not_green": NaN,
+   "red": NaN
+  },
+  {
+   "forecast": "20% too low",
+   "days": 3300,
+   "count": 1.0,
+   "shortfall": 1.0,
+   "not_green": NaN,
+   "red": NaN
+  },
+  {
+   "forecast": "30% too low",
+   "days": 3300,
+   "count": 1.0,
+   "shortfall": 1.0,
+   "not_green": NaN,
+   "red": NaN
+  },
+  {
+   "forecast": "bell curve",
+   "days": 3300,
+   "count": 0.73,
+   "shortfall": 0.536,
+   "not_green": NaN,
+   "red": NaN
+  }
+ ],
+ "distance": [
+  {
+   "method": "history",
+   "gap": 0.357022772654235,
+   "bias": 0.16952669576877033,
+   "beyond": 0.015666666666666666
+  },
+  {
+   "method": "normal",
+   "gap": 0.16069601376109904,
+   "bias": -0.11701701786653497,
+   "beyond": 0.017888888888888888
+  },
+  {
+   "method": "garch_t",
+   "gap": 0.09788355792962586,
+   "bias": 0.008313260692480248,
+   "beyond": 0.009888888888888888
+  },
+  {
+   "method": "filtered",
+   "gap": 0.087892644195953,
+   "bias": -0.05884235173313352,
+   "beyond": 0.012444444444444444
+  },
+  {
+   "method": "mawja",
+   "gap": 0.07529177550540726,
+   "bias": -0.025425914763879873,
+   "beyond": 0.010222222222222223
+  }
+ ]
+}
