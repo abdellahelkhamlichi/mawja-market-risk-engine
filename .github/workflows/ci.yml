@@ -1,0 +1,36 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}", cache: pip }
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: Results and page match the evidence files
+        run: mawja docs && mawja page && git diff --exit-code docs README.md README.fr.md site
+      - name: Ten sessions of the test, from the download to the forecast
+        run: |
+          mawja fetch
+          python -c "
+          import pandas as pd
+          from mawja.study import backtests
+          new = backtests.world('2013-01-02', '2013-01-15')
+          old = pd.read_parquet('artifacts/evidence/test/world.parquet')
+          old = old[old['day'] <= '2013-01-15']
+          gap = (new[['var99', 'es975']].to_numpy() - old[['var99', 'es975']].to_numpy())
+          assert len(new) == len(old) and abs(gap).max() < 2e-5, abs(gap).max()"
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build --wait
+      - run: curl --fail -s localhost:8000/health | grep ok
+      - run: 'curl --fail -s -X POST localhost:8000/v1/risk -H "content-type: application/json" -d "{}" | grep var99'
+      - run: curl --fail -s localhost:8080 | grep -c MAWJA

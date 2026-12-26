@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAWJA sea wall</title>
+<meta name="claude:search" content="Interactive page of MAWJA, a program that says each evening how much a portfolio can lose tomorrow (value at risk, expected shortfall) and counts how often it was wrong. The reader sets the height of a sea wall against thirteen years of daily losses, on world funds or on the Casablanca stock exchange, then compares it with three methods. Also: backtest on 30 markets, stress test with a slider, and what failed. Looks like a paper nautical chart, buff land, pale blue water, magenta notes.">
+<style>
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url("/*FONT 400-normal*/") format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-style:italic;font-display:swap;src:url("/*FONT 400-italic*/") format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:800;font-display:swap;src:url("/*FONT 800-normal*/") format("woff2")}
+:root{color-scheme:light dark;--paper:light-dark(#fff,#0f171c);--ink:light-dark(#14181c,#e9ecec);--mute:light-dark(#4d565e,#a9b4ba);--line:light-dark(#b9c3c9,#3a4850);
+--land:light-dark(#f4dfa2,#3a3118);--shoal:light-dark(#d6ecf5,#16303d);--sea:light-dark(#8ec6de,#3f86a3);--mag:light-dark(#b3126b,#ff7fbd);--onsea:light-dark(#0f3a4d,#d3ecf6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,.n{font-weight:800;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6.2vw,76px)}h2{font-size:clamp(29px,3.7vw,46px)}
+p{margin:0;max-width:62ch;text-wrap:pretty}.s{font-size:16px;line-height:1.42;color:var(--mute)}
+a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(36px,5.4vw,76px) max(5vw,18px)}.band>div{max-width:1180px;margin:auto}
+.v{display:grid;gap:16px;align-content:start}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,4.5vw,64px);align-items:start}
+.land{background:var(--land)}.shoal{background:var(--shoal)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 22px;font-size:17px}.top b{font-weight:800}.top nav{display:flex;gap:18px}
+button{min-height:46px;padding:4px 15px;border:2px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font:400 17px/1.15 "Alegreya Sans",system-ui,sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:800}
+.set{display:flex;flex-wrap:wrap}.set button+button{margin-left:-2px}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--mag);cursor:pointer}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+svg{display:block;width:100%;overflow:visible}svg text{font:400 15px "Alegreya Sans",sans-serif;fill:var(--mute);font-variant-numeric:lining-nums tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:17px}td,th{padding:8px 0 8px 12px;text-align:right;border-bottom:1px solid var(--line);font-weight:400;font-variant-numeric:lining-nums tabular-nums;vertical-align:top}
+td:first-child,th:first-child{text-align:left;padding-left:0}th{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+
+<style>
+.hero{padding-block:18px clamp(26px,3vw,40px)}.hero h1{margin:clamp(14px,2.4vw,30px) 0 8px}
+#chart{position:relative;margin:20px calc(-1*max(5vw,18px)) 0;height:clamp(290px,46vh,440px);touch-action:pan-y;cursor:crosshair}
+#chart canvas{display:block;width:100%;height:100%}
+#tip{position:absolute;top:10px;pointer-events:none;background:var(--ink);color:var(--paper);padding:6px 10px;font-size:15px;line-height:1.3;white-space:nowrap;visibility:hidden}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:end;margin-top:14px}.ctl .own{flex:1 1 260px;font-size:16px}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px clamp(12px,3vw,44px);margin-top:18px}.out .n{font-size:clamp(38px,6.4vw,74px);font-variant-numeric:lining-nums tabular-nums}.out p{font-size:16px;line-height:1.3;color:var(--mute)}
+#over.bad{color:var(--mag)}#say{margin-top:14px;min-height:3em;font-size:19px}
+.own.off{visibility:hidden}@media(max-width:560px){.own.off{display:none}.set{display:grid;grid-template-columns:1fr 1fr;width:100%}.set button+button{margin:0}.set button{margin:-1px!important}#chart{height:270px}.out p{font-size:15px}#say{min-height:4.6em}}
+</style>
+<section class="band hero"><div>
+<div class="top"><b>MAWJA</b><nav><a href="#wrong">What failed</a><a href="https://github.com/abdellahelkhamlichi/mawja-market-risk-engine">Code</a></nav></div>
+<h1>How high should the wall be?</h1>
+<p>Each blue wave is what a portfolio lost in one day. The wall is the loss you say will not be passed, except one day in a hundred. Set it, then see who does better.</p>
+<div id="chart"><canvas role="img" aria-label="Daily losses drawn as waves against a wall"></canvas><div id="tip"></div></div>
+<div class="ctl">
+<div class="set" id="who" role="group" aria-label="Who builds the wall"><button data-w="own">My wall</button><button data-w="normal">Bell curve</button><button data-w="history">Last 500 days</button><button data-w="mawja">MAWJA</button></div>
+<div class="set" id="where" role="group" aria-label="Portfolio"><button data-m="world">World mix</button><button data-m="masi">Casablanca</button></div>
+<label class="own" id="ownbox"><span>Height of my wall</span><input type="range" id="h" min="0.4" max="4" step="0.02" value="1"></label>
+</div>
+<div class="out" aria-live="polite"><div><div class="n" id="over"></div><p id="overt"></p></div><div><div class="n" id="mean"></div><p>average height: money set aside, idle on most days</p></div><div><div class="n" id="most"></div><p>most in 250 days. Ten or more is the red zone of the Basel committee</p></div></div>
+<p id="say"></p>
+</div></section>
+
+<section class="band shoal"><div class="two">
+<div class="v"><h2>The same program on 30 other markets</h2>
+<p>Nothing was changed. Each dot is a share index, from Amsterdam to Tokyo, 2013 to 2022. It should sit on the line: one day in a hundred beyond the limit.</p>
+<p class="s">Full dots: the number of days beyond is right (Kupiec test at 5%).</p></div>
+<div id="markets"></div></div></section>
+
+<section class="band"><div class="two">
+<div class="v"><h2>After a bad day, is the next one worse?</h2>
+<p>A wall that is right on average can still fail twice in a row, when it matters. These are the chances that the limit is passed again the day after it was passed, on the same 30 markets.</p>
+<p class="s">Replaying the last 500 days is slow to see a storm. <span id="poold"></span> forecasts per method.</p></div>
+<div id="again"></div></div></section>
+
+<section class="band land"><div class="v">
+<h2>The right number, and a bad forecast</h2>
+<p>On eight shares of Casablanca, the first test found <b id="b1"></b> days beyond the limit, for <b id="b2"></b> expected. Perfect, on paper. The limit itself was absurd: some evenings it said that everything could be lost the next day.</p>
+<div id="broken"></div>
+<p>One share, Cosumar, had stood still two days out of three. The model took this for calm water, then every ripple for a storm. The test that counts days saw nothing; a test that scores the whole forecast did. The program was corrected, then tried once on portfolios it had never seen. <b>The average limit went from <span id="b3"></span> to <span id="b4"></span>.</b></p>
+</div></section>
+
+<style>
+.shock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:end}.shock .n{font-size:clamp(40px,6vw,72px);font-variant-numeric:lining-nums tabular-nums}
+.pos{display:grid;grid-template-columns:minmax(0,235px) minmax(0,1fr) 62px;gap:7px 12px;align-items:center;font-size:16px;line-height:1.2;margin-top:14px}.pos i{display:block;height:20px;position:relative}.pos i b{position:absolute;top:0;bottom:0;background:var(--sea)}.pos i b.up{background:var(--ink)}.pos span:nth-child(3n){text-align:right;font-variant-numeric:lining-nums tabular-nums}
+@media(max-width:560px){.pos{grid-template-columns:minmax(0,1fr) 62px;gap:0 12px}.pos span:nth-child(3n+1){grid-column:1/-1;margin-top:7px}}
+</style>
+<section class="band"><div class="two">
+<div class="v"><h2>If shares fall, what follows?</h2>
+<label class="s">American shares lose, in 20 days<input type="range" id="fall" min="5" max="45" step="1" value="20"></label>
+<div class="shock"><div><div class="n" id="f1"></div><p class="s">American shares</p></div><div style="text-align:right"><div class="n" id="f2"></div><p class="s" id="f3"></p></div></div>
+<div class="pos" id="pos"></div>
+<p class="s">Each position moves as it usually does on the days when American shares fall most. Weights of the world mix, value lost or gained in share of the portfolio.</p></div>
+<div class="v"><h2>Was this kind of guess right?</h2>
+<p>A stress test is a forecast, so it can be judged. Since 2013, American shares lost 5% or more in 20 days <span id="e1"></span> times. Knowing only that fall, here is the loss announced for the whole portfolio, and the loss that came.</p>
+<div id="events"></div>
+<p class="s">Average error <span id="e2"></span> smaller than if only the shares moved. In the worst case, early 2020, the guess was still too low.</p></div>
+</div></section>
+
+<section class="band shoal"><div class="v">
+<h2>Good ideas that did not pay</h2>
+<table id="ideas"></table></div></section>
+
+<section class="band" id="wrong"><div class="two">
+<div class="v"><h2 id="w0"></h2>
+<p>The method, the tests and the expected results were written in the public history of the code before the test years were opened. These are the ones that did not hold.</p>
+<ul id="fails" style="margin:0;padding-left:20px;display:grid;gap:10px;max-width:62ch"></ul></div>
+<div class="v"><h2>Before you use it</h2>
+<p>It looks one day ahead, for positions that are held. No options, no short positions, no cost of selling in a hurry.</p>
+<p>One year of good results proves little: a limit 10% too low is caught <b id="p1"></b> of the time after one year, <b id="p2"></b> after thirteen.</p>
+<p>Prices come from public copies, listed with the code. This measures risk. It is not advice to buy or sell.</p>
+<p><a href="https://github.com/abdellahelkhamlichi/mawja-market-risk-engine/blob/main/docs/results.md">All results</a> · <a href="https://github.com/abdellahelkhamlichi/mawja-market-risk-engine/tree/main/live">Live record, Casablanca, every evening</a></p>
+<p class="s">Abdellah El Khamlichi, 2026</p></div>
+</div></section>
+
+<script>
+const D=/*DATA*/null,$=q=>document.querySelector(q),pc=(x,d=1)=>(x*100).toFixed(d).replace("-","\u2212")+"%",css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const el=(t,a={},x)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const date=d=>new Date(d*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const year=d=>new Date(d*864e5).getUTCFullYear();
+
+/* ---------- the wall ---------- */
+const box=$("#chart"),cv=box.querySelector("canvas"),cx=cv.getContext("2d"),tip=$("#tip");
+let who="own",where="world",wall=null,from=null,t0=0,at=null;
+const top_={world:6,masi:9.3};
+function colours(){const p=document.createElement("i");p.style.display="none";document.body.append(p);const o={};for(const k of["land","shoal","sea","mag","ink","paper","mute"]){p.style.color=`var(--${k})`;o[k]=getComputedStyle(p).color}p.remove();return o}
+let C=colours();
+const target=()=>{const m=D[where];if(who!=="own")return m[who];const v=+$("#h").value*1000;return m.loss.map(()=>v)};
+function draw(){
+  const m=D[where],n=m.loss.length,w=box.clientWidth,h=box.clientHeight,r=Math.min(devicePixelRatio||1,2),foot=26,H=h-foot,up=H/(top_[where]*1000);
+  if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+  cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,w,h);
+  cx.fillStyle=C.land;cx.fillRect(0,0,w,H);
+  const X=i=>i/n*w,cols=Math.floor(w),wl=new Float32Array(cols),many=new Float32Array(cols),sea=new Float32Array(cols),bad=new Float32Array(cols),low=new Float32Array(cols);
+  /* several days share a pixel: the wall is their average, except where a wave passed, there it is the wall of that day */
+  for(let i=0;i<n;i++){const c=Math.min(cols-1,Math.floor(X(i)));wl[c]+=wall[i];many[c]++;sea[c]=Math.max(sea[c],m.loss[i]);if(m.loss[i]>wall[i]&&m.loss[i]>bad[c]){bad[c]=m.loss[i];low[c]=wall[i]}}
+  for(let c=0;c<cols;c++){wl[c]=bad[c]?low[c]:many[c]?Math.max(wl[c]/many[c],sea[c]):wl[c-1]||0;if(bad[c])sea[c]=bad[c]}
+  for(let c=0;c<cols;c++)if(bad[c])for(const k of[c-1,c+1])if(k>=0&&k<cols&&!bad[k])wl[k]=low[c];
+  cx.fillStyle=C.shoal;cx.beginPath();cx.moveTo(0,H);for(let c=0;c<cols;c++)cx.lineTo(c,H-wl[c]*up);cx.lineTo(w,H-wl[cols-1]*up);cx.lineTo(w,H);cx.fill();
+  /* the swell: the same losses, smoothed over a few pixels; only the thin lines are exact */
+  const g=[1,3,6,9,10,9,6,3,1],swell=c=>{let a=0;for(let k=-4;k<=4;k++)a+=g[k+4]*(sea[Math.max(0,Math.min(cols-1,c+k))]||0);return Math.min(a/48,wl[c])};
+  cx.fillStyle=C.sea;cx.globalAlpha=.5;cx.beginPath();cx.moveTo(0,H);for(let c=0;c<cols;c++)cx.lineTo(c,H-swell(c)*up*1.25);cx.lineTo(w,H);cx.fill();cx.globalAlpha=1;
+  cx.fillStyle=C.sea;for(let c=0;c<cols;c++)if(sea[c])cx.fillRect(c,H-sea[c]*up,1.02,sea[c]*up);
+  cx.strokeStyle=C.ink;cx.lineWidth=who==="own"?4:2;cx.beginPath();for(let c=0;c<cols;c++)cx[c?"lineTo":"moveTo"](c,H-wl[c]*up);cx.lineTo(w,H-wl[cols-1]*up);cx.stroke();
+  cx.fillStyle=C.mag;for(let c=0;c<cols;c++)if(bad[c]){cx.fillRect(c-1,H-bad[c]*up,2.6,bad[c]*up);cx.beginPath();cx.arc(c+.3,H-bad[c]*up,3.4,0,7);cx.fill()}
+  /* the border of a nautical chart: one block per year */
+  let s=0;cx.font='400 14px "Alegreya Sans",sans-serif';cx.textAlign="center";cx.textBaseline="middle";
+  const years=[];for(let i=1;i<=n;i++)if(i===n||year(m.days[i])!==year(m.days[s])){years.push([X(s),X(i),year(m.days[s])]);s=i}
+  years.forEach(([a,b,y],k)=>{cx.fillStyle=k%2?C.ink:C.paper;cx.fillRect(a,H,b-a,6);const wide=b-a>34;if(wide||k%Math.ceil(36/(b-a))===0){cx.fillStyle=C.mute;if(a>10&&(a+b)/2<w-14)cx.fillText(wide?y:"\u2019"+String(y).slice(2),(a+b)/2,H+17)}});
+  cx.strokeStyle=C.ink;cx.lineWidth=1;cx.strokeRect(-1,H+.5,w+2,6);
+  cx.textAlign="right";cx.font='italic 400 15px "Alegreya Sans",sans-serif';cx.fillStyle=C.ink;
+  cx.strokeStyle=C.land;cx.lineWidth=5;cx.lineJoin="round";for(let k=2;k<top_[where];k+=2){cx.strokeText(k+"%",w-10,H-k*1000*up);cx.fillText(k+"%",w-10,H-k*1000*up)}
+  if(at!=null){const x=X(at+.5);cx.fillStyle=C.ink;cx.fillRect(x-.5,0,1,H)}
+}
+function numbers(){
+  const m=D[where],n=m.loss.length,w=target();let over=0,sum=0,run=0,most=0;const b=[];
+  for(let i=0;i<n;i++){b[i]=m.loss[i]>w[i]?1:0;over+=b[i];sum+=w[i];run+=b[i]-(i>=250?b[i-250]:0);most=Math.max(most,run)}
+  const want=Math.round(n/100);
+  $("#over").textContent=over;$("#over").className="n"+(over>want*1.35?" bad":"");
+  $("#overt").textContent=`waves over the wall, ${want} allowed in ${n.toLocaleString("en-US")} days`;
+  $("#mean").textContent=(sum/n/1000).toFixed(2)+"%";$("#most").textContent=most;
+  const place=where==="world"?"World mix":"Casablanca index",own=w[0]/1000;
+  $("#say").textContent=who==="own"?(over>want*1.35?`Too low: ${over-want} waves more than allowed. Raise it.`:over<want*.7?`Dry, but you hold ${own.toFixed(2)}% every single day. A lower wall was enough.`:`Right number. But you know the past: nobody could have chosen this height in advance. And ${most} of the waves came within one year.`)
+    :who==="normal"?`${place}. The bell curve follows the weather, but it does not believe in large waves. This is the RiskMetrics method of the nineties.`
+    :who==="history"?`${place}. This wall repeats the last 500 days. It rises after the storm and stays high when the sea is calm.`
+    :`${place}. Each evening, from past days only. ${over} waves for ${want} allowed, never ${most+1} in a year, with a wall ${(sum/n/1000).toFixed(2)}% high on average.`;
+}
+function go(){numbers();const a=wall&&wall.length===D[where].loss.length?wall:null,b=target();if(!a||matchMedia("(prefers-reduced-motion:reduce)").matches||who==="own"&&from==="drag"){wall=b;from=null;return draw()}
+  const s=a.slice();t0=performance.now();const id=go.id=(go.id||0)+1;(function step(t){if(id!==go.id)return;const k=Math.min(1,Math.max(0,(t-t0)/520)),e=1-(1-k)**3;wall=b.map((v,i)=>s[i]+(v-s[i])*e);draw();if(k<1)requestAnimationFrame(step);else{wall=b;draw()}})(t0)}
+function press(){document.querySelectorAll("#who button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===who));document.querySelectorAll("#where button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===where));$("#ownbox").className="own"+(who==="own"?"":" off")}
+$("#who").onclick=e=>{const b=e.target.closest("button");if(b){who=b.dataset.w;press();go()}};
+$("#where").onclick=e=>{const b=e.target.closest("button");if(b){where=b.dataset.m;at=null;tip.style.visibility="hidden";press();go()}};
+$("#h").oninput=()=>{from="drag";go.id=(go.id||0)+1;go()};
+function point(e){const r=box.getBoundingClientRect();if(who==="own"&&e.pointerType==="mouse"&&e.buttons&1){const v=(r.bottom-26-e.clientY)/(r.height-26)*top_[where];$("#h").value=v;from="drag";go.id=(go.id||0)+1;go()}
+  const m=D[where],n=m.loss.length,x=e.clientX-r.left,c=Math.floor(x/r.width*n),half=Math.ceil(n/r.width*2);let i=Math.max(0,Math.min(n-1,c));for(let k=Math.max(0,c-half);k<=Math.min(n-1,c+half);k++)if(m.loss[k]>m.loss[i])i=k;
+  at=i;tip.textContent="";tip.append(date(m.days[i]),document.createElement("br"),`lost ${(m.loss[i]/1000).toFixed(2)}%, wall ${(wall[i]/1000).toFixed(2)}%`);tip.style.visibility="visible";tip.style.left=Math.max(6,Math.min(r.width-tip.offsetWidth-6,x-tip.offsetWidth/2))+"px";draw()}
+box.addEventListener("pointermove",point);box.addEventListener("pointerdown",point);box.addEventListener("pointerleave",()=>{at=null;tip.style.visibility="hidden";draw()});
+
+/* ---------- other drawings, redrawn to the width of the screen ---------- */
+const NAMES={normal:"Bell curve",history:"Last 500 days",mawja:"MAWJA"};
+function markets(){
+  const e=$("#markets");e.textContent="";const w=e.clientWidth,row=104,s=el("svg",{viewBox:`0 0 ${w} ${row*3+40}`,role:"img","aria-label":"Share of days beyond the limit on 30 markets, three methods"}),X=v=>10+v/.04*(w-20);
+  s.append(el("line",{x1:X(.01),x2:X(.01),y1:0,y2:row*3+8,stroke:"var(--ink)","stroke-width":2}));
+  ["normal","history","mawja"].forEach((k,j)=>{const y=j*row+66,p=D.pool[k];
+    s.append(el("text",{x:w,y:y-40,"text-anchor":"end",style:"font-size:18px;font-weight:800;fill:var(--ink)"},`${NAMES[k]}: right on ${p.ok} of ${p.n}`));
+    const used=[];D.markets[k].slice().sort((a,b)=>a[1]-b[1]).forEach(([n,v,ok])=>{let x=X(v),l=0;while(used.some(u=>Math.abs(u[0]-x)<11&&u[1]===l))l=l<=0?1-l:-l;used.push([x,l]);const c=el("circle",{cx:x,cy:y+l*8.5,r:5,fill:ok?"var(--ink)":"var(--shoal)",stroke:"var(--ink)","stroke-width":2});c.append(el("title",{},`${n}: ${pc(v,2)} of the days`));s.append(c)})});
+  for(const v of[0,.01,.02,.03,.04])s.append(el("text",{x:X(v),y:row*3+30,"text-anchor":v?v===.04?"end":"middle":"start"},v===.01?"1%, the target":v*100+"%"));e.append(s)}
+function again(){
+  const e=$("#again");e.textContent="";const w=e.clientWidth,L=w<420?120:150,s=el("svg",{viewBox:`0 0 ${w} 226`,role:"img","aria-label":"Chance of a second day beyond the limit"}),X=v=>L+v/.125*(w-L-52);
+  [["history"],["normal"],["mawja"]].forEach(([k],j)=>{const v=D.pool[k].again,y=j*62+8;s.append(el("text",{x:0,y:y+28,style:"font-size:17px;fill:var(--ink)"},NAMES[k]),el("rect",{x:L,y,width:X(v)-L,height:42,fill:k==="mawja"?"var(--ink)":"var(--sea)"}),el("text",{x:X(v)+8,y:y+29,style:"font-size:22px;font-weight:800;fill:var(--ink)"},pc(v,0)))});
+  s.append(el("line",{x1:X(.01),x2:X(.01),y1:0,y2:196,stroke:"var(--mag)","stroke-width":2}),el("text",{x:X(.01),y:216,style:"fill:var(--mag)"},"1%, any other day"));e.append(s)}
+function broken(){
+  const e=$("#broken"),B=D.broken;e.textContent="";const w=e.clientWidth,h=w<600?250:330,cap=30000,n=B.loss.length,s=el("svg",{viewBox:`0 -24 ${w} ${h+54}`,role:"img","aria-label":"Limit announced on the Casablanca shares before and after the correction"}),X=i=>i/(n-1)*w,Y=v=>h-Math.min(v,cap)/cap*h;
+  for(const v of[0,10000,20000,30000]){s.append(el("line",{x1:0,x2:w,y1:Y(v),y2:Y(v),stroke:"var(--ink)","stroke-opacity":v?.18:1}));if(v)s.append(el("text",{x:w,y:Y(v)-6,"text-anchor":"end",style:"font-style:italic;fill:var(--ink)"},v/1000+"%"))}
+  let d="";for(let i=0;i<n;i++)if(B.loss[i]>0)d+=`M${X(i).toFixed(1)} ${h}V${Y(B.loss[i]).toFixed(1)}`;s.append(el("path",{d,stroke:"var(--sea)","stroke-width":Math.max(1,w/n),style:"stroke:light-dark(#3f8fb0,#5aa9c8)"}));
+  const line=(a,c,t)=>s.append(el("path",{d:a.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join(""),fill:"none",stroke:c,"stroke-width":t,"stroke-linejoin":"round"}));
+  line(B.mawja,"var(--mag)",1.6);line(B.fixed,"var(--ink)",2.2);
+  let y0=null;B.days.forEach((v,i)=>{const y=year(v);if(y!==y0){y0=y;if(X(i)<w-30)s.append(el("text",{x:X(i),y:h+20,style:"fill:var(--ink)"},y))}});
+  const g=(x,y,c,t)=>{const o=el("text",{x,y,"text-anchor":"end",style:`font-size:17px;font-weight:800;fill:${c}`},t);s.append(o)};const p=pc(Math.max(...B.mawja)/1e5,0);g(w,h*.11,"var(--mag)",w<600?`Before, up to ${p}`:`Limit before the correction, up to ${p}`);g(w,h*.11+22,"var(--ink)",w<600?"After":"Limit after it");e.append(s)}
+function fall(){
+  const v=-$("#fall").value/100,K=D.links,names=Object.keys(K.slope);let sum=0;const g=names.map(k=>{const x=v*K.slope[k]*K.weight[k];sum+=x;return[k,x]}).sort((a,b)=>a[1]-b[1]),wide=1.645*K.doubt;
+  $("#f1").textContent=pc(v,0);$("#f2").textContent=pc(sum);$("#f3").textContent=`whole portfolio, from ${pc(Math.min(0,sum+wide),0)} to ${pc(sum-wide,0)}`;
+  const e=$("#pos"),max=.45*K.weight.SPY;e.textContent="";for(const[k,x]of g){const a=document.createElement("span"),i=document.createElement("i"),b=document.createElement("b"),c=document.createElement("span"),z=78,q=Math.abs(x)/max*(x<0?z:100-z);
+    a.textContent=K.names[k];b.style.width=q+"%";if(x<0)b.style.right=100-z+"%";else{b.style.left=z+"%";b.className="up"}i.append(b);c.textContent=Math.abs(x)<5e-4?"0.0%":(x>0?"+":"")+pc(x);e.append(a,i,c)}}
+function events(){
+  const e=$("#events");e.textContent="";const w=Math.min(e.clientWidth,560),M=.2,P=44,S=w-P-10,s=el("svg",{viewBox:`0 0 ${w} ${S+58}`,style:`max-width:${w}px`,role:"img","aria-label":"Loss announced against loss that came"}),X=v=>P+Math.max(0,v)/M*S,Y=v=>6+S-Math.max(0,v)/M*S;
+  s.append(el("path",{d:`M${X(0)} ${Y(0)}L${X(M)} ${Y(M)}L${X(0)} ${Y(M)}Z`,fill:"var(--land)"}),el("path",{d:`M${X(0)} ${Y(0)}L${X(M)} ${Y(M)}L${X(M)} ${Y(0)}Z`,fill:"var(--shoal)"}));
+  for(const v of[0,.05,.1,.15,.2])s.append(el("text",{x:X(v),y:S+26,"text-anchor":v===.2?"end":"middle"},v*100+"%"),el("text",{x:P-8,y:Y(v)+5,"text-anchor":"end"},Math.round(v*100)+"%"));
+  s.append(el("text",{x:X(M),y:S+50,"text-anchor":"end",style:"fill:var(--ink)"},"loss announced"),el("text",{x:P+10,y:28,style:"font-weight:800;font-size:17px;fill:var(--ink)"},"Worse than announced"),el("text",{x:X(M)-10,y:Y(0)-12,"text-anchor":"end",style:"font-weight:800;font-size:17px;fill:var(--ink)"},"Better"));
+  D.events.forEach(v=>{const c=el("circle",{cx:X(v.said),cy:Y(v.loss),r:6,fill:v.loss>v.said?"var(--mag)":"var(--ink)",stroke:"var(--paper)","stroke-width":2});c.append(el("title",{},`From ${v.day}: shares ${pc(v.shares,0)}, announced ${pc(v.said)}, lost ${pc(v.loss)}`));s.append(c);if(v.loss>.15)s.append(el("text",{x:X(v.said)+(w<430?6:-12),y:Y(v.loss)+(w<430?25:5),"text-anchor":"end",style:"fill:var(--ink)"},"Feb. to March 2020"))});e.append(s)}
+function words(){
+  const S=D.shares,A=D.alloc,R=D.rules;$("#b1").textContent=S.beyond;$("#b2").textContent=S.expected;$("#b3").textContent=pc(S.limit);$("#b4").textContent=pc(S.fixed);$("#e1").textContent=D.events.length;const gap=k=>D.events.reduce((a,v)=>a+Math.abs(v[k]-v.loss),0);$("#e2").textContent=pc(1-gap("said")/gap("alone"),0);$("#poold").textContent=D.pool.mawja.days.toLocaleString("en-US");
+  $("#p1").textContent=pc(D.power["10% too low250"],0);$("#p2").textContent=pc(D.power["10% too low3300"],0);$("#w0").textContent=`${D.failed} expectations of ${D.expected} failed`;
+  const rows=[["Choose the mix that loses least on bad days",`It lost less on ordinary bad days, then ${pc(A.least_risk.deepest,0)} at the deepest, as much as the plain mix. And it passed its own limit ${A.least_risk.beyond} times for ${A.chosen.expected} allowed: a mix chosen on the days that measure it looks safer than it is.`],
+    ["Read the mood of the newspapers",`Once prices and the VIX are known, it adds nothing to the forecast of tomorrow's swings (p = ${D.news}).`],
+    ["Leave when the sea gets rough",`Gain for the risk ${R.known.toFixed(2)} against ${R.hold.toFixed(2)} for doing nothing, within luck. Published with hindsight, the same rule would show ${R.hindsight.toFixed(2)}. Nobody can have that one.`]];
+  for(const[a,b]of rows){const r=$("#ideas").insertRow();const x=r.insertCell(),y=r.insertCell();x.textContent=a;x.style.cssText="font-weight:800;width:34%;font-size:19px;line-height:1.2";y.textContent=b;y.style.textAlign="left"}
+  for(const t of[`On the world mix, two pairs of bad days in a row, in June 2013 and April 2025, are one pair too many for the test (p = ${D.bunch}).`,"The same thing on ten other American funds.",`The range drawn around the stress test was too narrow: 21 losses of 28 inside, for 90% promised. After the correction, ${D.range.inside} of ${D.range.events} on another portfolio.`,
+    "The mix that loses least was expected to be as good for its risk as the plain one. It was worse.",`On shares that rarely trade, the limit is too low: passed on ${pc(D.quiet.share)} of the days. The program now warns when it sees one.`]){const l=document.createElement("li");l.textContent=t;$("#fails").append(l)}}
+function all(){C=colours();draw();markets();again();broken();events()}
+words();fall();$("#fall").oninput=fall;press();numbers();wall=target();all();
+let W=innerWidth;addEventListener("resize",()=>{if(innerWidth!==W){W=innerWidth;all()}});document.fonts&&document.fonts.ready.then(all);
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",all);new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+</script></body></html>
