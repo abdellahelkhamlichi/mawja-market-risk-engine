@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from scipy import stats
 
 CRISES = {
     "2008": ("2008-09-12", "2008-11-20", "Fall of Lehman Brothers"),
@@ -75,15 +74,19 @@ def together(shock: dict[str, float], cov: pd.DataFrame, signs: pd.Series) -> pd
     return move
 
 
-def reverse(cov: pd.DataFrame, w: pd.Series, loss: float, days: int = 20, nu: float = 6.0) -> dict:
-    """The least surprising move over `days` days that costs `loss`, and how often a loss at least as large is expected.
+def reverse(cov: pd.DataFrame, w: pd.Series, loss: float, days: int = 20) -> dict:
+    """The least surprising move over `days` days that costs `loss`, when each day looks like tomorrow.
 
     For a law shaped like an ellipse, the move is in the direction S w: positions that carry the risk move most.
+    `volatilities` says how far it is: 1 is an ordinary move of the portfolio over that time.
     """
     c = cov.to_numpy() * days
     x = w.reindex(cov.index).to_numpy()
     var = float(x @ c @ x)
-    move = pd.Series(-loss * (c @ x) / var, cov.index)
-    size = loss / np.sqrt(var)
-    p = float(stats.t.sf(size * np.sqrt(nu / (nu - 2)), nu))
-    return {"move": move, "volatilities": size, "chance": p, "once_in_years": 1 / (p * 252 / days)}
+    return {"move": pd.Series(-loss * (c @ x) / var, cov.index), "volatilities": float(loss / np.sqrt(var))}
+
+
+def seen(returns: pd.DataFrame, w: pd.Series, loss: float, days: int = 20) -> list[str]:
+    """Evenings after which the portfolio lost at least `loss` in `days` days, without overlap."""
+    w_ = worst(returns, w, days, max(3, len(returns) // days))
+    return sorted(str(d.date()) for d in w_.loc[w_["gain"] <= -loss, "first"]) if len(w_) else []

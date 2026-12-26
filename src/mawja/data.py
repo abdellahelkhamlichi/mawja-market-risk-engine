@@ -40,7 +40,7 @@ def _long(name: str) -> pd.Series:
     return pd.read_csv(path("casablanca_long", f"{name}.csv"), parse_dates=["Time"]).set_index("Time")["Close"].astype(float)
 
 
-def _official(name: str) -> pd.Series:
+def official(name: str) -> pd.Series:
     d = pd.read_csv(path("casablanca_official", f"{name}_ajuste.csv"))
     d.index = pd.to_datetime(d["seance"], dayfirst=True)
     return pd.to_numeric(d["dernierCours"], errors="coerce").dropna().sort_index()
@@ -63,15 +63,16 @@ def masi() -> pd.Series:
     return pd.concat([a.loc[a.index < b.index[0]], b])
 
 
+def join(old: pd.Series, official: pd.Series) -> pd.Series:
+    """The long file, then the official one, brought to the same level on the day where they meet."""
+    old = old.loc[old.index <= SWITCH]
+    start = official.index[official.index >= old.index[-1]][0]
+    return pd.concat([old, official.loc[official.index > start] * (old.iloc[-1] / official.loc[start])])
+
+
 def shares(names: tuple[str, ...]) -> pd.DataFrame:
-    """Shares of Casablanca on the days of the index: the long file, then the official one."""
-    out = {}
-    for t in names:
-        a, b = _long(t), _official(t)
-        a = a.loc[a.index <= SWITCH]
-        start = b.index[b.index >= a.index[-1]][0]
-        gap = a.iloc[-1] / b.loc[start]
-        out[t] = pd.concat([a, b.loc[b.index > start] * gap])
+    """Shares of Casablanca on the days of the index."""
+    out = {t: join(_long(t), official(t)) for t in names}
     days = masi().index
     return pd.DataFrame(out).reindex(days[days >= "2012-03-26"])
 

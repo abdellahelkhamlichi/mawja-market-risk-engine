@@ -27,8 +27,9 @@ def path(source: str, name: str) -> Path:
     return RAW / source / name
 
 
-def fetch() -> int:
-    """All files, 63 MB. Returns how many there are."""
-    jobs = [(f"{s['url']}/{f['path']}", path(name, Path(f["path"]).name), f["sha256"]) for name, s in sources().items() for f in s["files"]]
+def fetch(names: list[str] | None = None) -> int:
+    """All files, 71 MB, or those of a few sources. Returns how many there are."""
+    jobs = [(f"{s['url']}/{f['path']}", path(name, Path(f["path"]).name), f["sha256"])
+            for name, s in sources().items() if names is None or name in names for f in s["files"]]
     with ThreadPoolExecutor(6) as pool:
         return len(list(pool.map(lambda j: _get(*j), jobs)))

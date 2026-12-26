@@ -39,6 +39,7 @@ def test_reverse_costs_the_loss_and_nothing_is_more_likely(market, mix):
     inv = np.linalg.inv(cov.to_numpy() * 20)
     size = move @ inv @ move
     assert np.sqrt(size) == pytest.approx(x["volatilities"])
+    assert len(S.seen(market, mix, 0.05)) >= len(S.seen(market, mix, 0.08))
     g = np.random.default_rng(1)
     for _ in range(200):                                       # other moves with the same loss are further away
         y = move + g.normal(0, 0.05, 3)
