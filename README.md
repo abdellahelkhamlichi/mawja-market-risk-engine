@@ -1,6 +1,6 @@
 # MAWJA
 
-[Français](README.fr.md) · [Results](docs/results.md) · [Protocol](docs/protocol.md) · [Live record](live/README.md)
+**[Interactive page](https://abdellahelkhamlichi.github.io/mawja-market-risk-engine/)** · [Français](README.fr.md) · [Results](docs/results.md) · [Protocol](docs/protocol.md) · [Live record](live/README.md)
 
 Each evening, MAWJA says how much a portfolio can lose tomorrow. Then it counts how often it was wrong, and publishes the count.
 
@@ -80,7 +80,12 @@ pytest
 ```
 
 The files of `artifacts/evidence` were written once and are not written again. The two parts corrected after the first test come out different, as they should; to see the
-first results come out again, use the version of the time: `git checkout freeze`.
+first results come out again, use the version of the time:
+
+```bash
+git checkout 7c93b61
+python -c "from mawja import source; from mawja.study import pipeline; source.fetch(); pipeline.run('test')"
+```
 
 The tests need no download and no network.
 

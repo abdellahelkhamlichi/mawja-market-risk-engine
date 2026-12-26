@@ -1,6 +1,6 @@
 # MAWJA
 
-[English](README.md) · [Résultats](docs/results.md) · [Protocole](docs/protocol.md) · [Suivi en direct](live/README.md)
+**[Page interactive](https://abdellahelkhamlichi.github.io/mawja-market-risk-engine/)** · [English](README.md) · [Résultats](docs/results.md) · [Protocole](docs/protocol.md) · [Suivi en direct](live/README.md)
 
 Chaque soir, MAWJA dit combien un portefeuille peut perdre demain. Puis il compte combien de fois il s'est trompé, et publie le compte.
 

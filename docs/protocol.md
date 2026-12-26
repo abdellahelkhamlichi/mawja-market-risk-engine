@@ -1,6 +1,6 @@
 # Protocol
 
-Written and committed before any method was run on a day after 31 December 2012, or on the Casablanca market. The Git history shows the order (tag `freeze`).
+Written and committed before any method was run on a day after 31 December 2012, or on the Casablanca market. The Git history shows the order (commit `7c93b61`).
 
 ## Question
 
@@ -85,7 +85,7 @@ Written after the first one, and committed with the corrected program before any
 
 ## Why
 
-The first test (`artifacts/evidence/test`, tag `freeze`) found two defects.
+The first test (`artifacts/evidence/test`, commit `7c93b61`) found two defects.
 
 1. **Casablanca, eight shares.** The number of days beyond the VaR was right, 35 for 34 expected, and the forecast was bad all the same: on average a VaR of 3.7% where one
    method after another says 2.1%, and a much worse score. Cosumar did not move on two days out of three in 2012 to 2014. The volatility model took these still days for

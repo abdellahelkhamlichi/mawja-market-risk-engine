@@ -1,6 +1,6 @@
 """Run the whole study: small files from which every published number is taken.
 
-The files of `artifacts/evidence` were written once, by the versions tagged `freeze` (design, test) and `freeze-2` (corrected, second), and are not written
+The files of `artifacts/evidence` were written once, by commit 7c93b61 (design, test) and commit 146a898 (corrected, second), and are not written
 again. A new run goes to `artifacts/again` and is compared with them.
 """
 
