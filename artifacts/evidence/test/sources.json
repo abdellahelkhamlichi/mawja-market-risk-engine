@@ -1,0 +1,24 @@
+{
+ "funds_days_compared": 1867,
+ "funds_largest_gap": 1.0805357723686626e-05,
+ "index_days_compared": 560,
+ "index_days_apart": 3,
+ "index_worst_day": "2025-12-26",
+ "index_worst_gap": 0.0264501361920233,
+ "older_index_days_compared": 3188,
+ "older_index_days_apart": 25,
+ "older_index_worst_gap": 0.007662409645929014,
+ "untraded": {
+  "ATW": 0.0041,
+  "BCP": 0.0126,
+  "IAM": 0.0052,
+  "CSR": 0.1171,
+  "CIH": 0.1064,
+  "MNG": 0.0733,
+  "ATL": 0.0276,
+  "ADH": 0.003
+ },
+ "world_first": "2007-04-12",
+ "funds_first": "2007-04-11",
+ "index_first": "2005-01-03"
+}
