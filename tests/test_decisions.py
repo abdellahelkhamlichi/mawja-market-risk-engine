@@ -126,3 +126,19 @@ def test_variance_forecast_uses_the_past_only():
     assert np.allclose(a, b)
     assert har.qlike(np.array([1.0]), np.array([1.0]))[0] == 0
     assert har.qlike(np.array([1.0]), np.array([0.5])) > har.qlike(np.array([1.0]), np.array([2.0]))
+
+
+def test_news_study_does_not_move_its_data(monkeypatch):
+    """The first study shifted the same series twice, and announced seven days for eight."""
+    from mawja import data
+    from mawja.study import volatility
+
+    g = np.random.default_rng(6)
+    days = pd.bdate_range("2010-01-01", periods=900)
+    tone = pd.Series(g.normal(size=1400), pd.date_range("2009-12-01", periods=1400))
+    before = tone.copy()
+    monkeypatch.setattr(data, "news", lambda: tone)
+    monkeypatch.setattr(data, "vix", lambda: pd.Series(np.exp(g.normal(3, 0.1, 900)), days))
+    monkeypatch.setattr(data, "oxford", lambda: {"SPX": pd.DataFrame({"rv5": np.exp(g.normal(-9, 0.5, 900))}, days)})
+    volatility.news(str(days[400].date()), str(days[-1].date()), delay=7)
+    pd.testing.assert_series_equal(tone, before)

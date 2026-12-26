@@ -153,7 +153,6 @@ def vix() -> pd.Series:
     return d["close"].astype(float)
 
 
-@lru_cache
 def news() -> pd.Series:
     """Daily tone of American newspapers (Federal Reserve Bank of San Francisco), low when the news is bad."""
     d = pd.read_excel(path("news", "Shapiro_news_sentiment_data.xlsx"), sheet_name="Data")

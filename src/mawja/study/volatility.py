@@ -64,7 +64,7 @@ def markets(first: str, last: str) -> pd.DataFrame:
 def news(first: str, last: str, market: str = "SPX", delay: int = 1) -> dict:
     """`delay` in calendar days: 1 is generous, the index being published once a week. The change is over the last 7 days."""
     tone = data.news()
-    tone.index = tone.index + pd.Timedelta(days=delay)
+    tone = pd.Series(tone.to_numpy(), tone.index + pd.Timedelta(days=delay))          # a new series: the first study moved the same one twice
     extra = {"news": tone, "news_change": tone - tone.shift(7), "vix": np.log(data.vix())}
     d = har.table(data.oxford()[market]["rv5"], extra)
     say = {k: har.forecast(d, use, first, last) for k, use in SIGNALS.items()}

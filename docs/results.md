@@ -208,7 +208,8 @@ For the S&P 500, 2,290 days:
 | VIX | prices | -8.7% | **< 0.001** |
 | Tone of the news | prices and VIX | -0.1% | 0.861 |
 
-The tone of the newspapers adds nothing. Here it is known one day later, which is generous: the index is published once a week. With seven days, the result is the same (p = 0.59).
+The tone of the newspapers adds nothing. Here it is known one day later, which is generous: the index is published once a week. With seven days, the result is the same (p = 0.84).
+This last figure was computed again: a mistake in the first run had made it eight days, found when the whole study was run a second time. The conclusion did not move.
 
 ## 6. Calm and rough states
 

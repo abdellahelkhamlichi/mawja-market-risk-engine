@@ -36,7 +36,7 @@ def results() -> str:
     w, m, first, again = facts.by_method("test/world"), facts.markets(), facts.expectations(), facts.second()
     i, s, c = (facts.by_method(k) for k in ("test/casablanca_index", "test/casablanca_shares", "corrected/casablanca_shares"))
     st, cs, s2 = facts.load("test/stress"), facts.load("corrected/stress"), facts.load("second/stress")
-    g, r, news, v = facts.load("test/allocation"), facts.load("test/regimes"), facts.load("test/news"), facts.load("test/volatility")
+    g, r, news, v = facts.load("test/allocation"), facts.load("test/regimes"), facts.load("corrected/news"), facts.load("test/volatility")
     law, src, later = facts.load("design/known_law"), facts.load("test/sources"), facts.by_method("test/world_later")
     way = {x["way"]: x for x in st["summary"]}
     power = {(x["forecast"], x["days"]): x for x in law["power"]}
@@ -174,6 +174,7 @@ For the S&P 500, {news[0]['days']:,} days:
 """ + "\n".join(f"| {a} | {b} | {-x['gain']:+.1%} | {p_(x['p'])} |" for (a, b), x in zip((("Tone of the news", "prices"), ("VIX", "prices"), ("Tone of the news", "prices and VIX")), news[0]["adds"], strict=True)) + f"""
 
 The tone of the newspapers adds nothing. Here it is known one day later, which is generous: the index is published once a week. With seven days, the result is the same (p = {news[1]['adds'][2]['p']:.2f}).
+This last figure was computed again: a mistake in the first run had made it eight days, found when the whole study was run a second time. The conclusion did not move.
 
 ## 6. Calm and rough states
 
