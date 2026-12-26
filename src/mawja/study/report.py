@@ -73,7 +73,8 @@ In the tables, a p-value in bold (0.05 or less) means that the test refuses the 
 
 {table(w)}
 
-- *Score*: joint loss of Fissler and Ziegel for VaR and ES at 97.5%, lower is better. *Capital*: average amount asked by the Basel rule, in share of the portfolio.
+- *Score*: joint loss of Fissler and Ziegel for VaR and ES at 97.5%, lower is better. *Capital*: average amount asked by the Basel rule of the traffic
+  lights (60-day average of the VaR, ten days, a multiplier that grows with the days beyond), in share of the portfolio.
 - The bell curve says one day in a hundred; it was passed one day in {1 / w['normal']['count']['share']:.0f}.
 - `history` has an acceptable number of days beyond, but they come together, and it asks for {w['history']['capital'] / w['mawja']['capital'] - 1:.0%} more capital than the main method.
 - The main method is refused by the bunching test (p = {w['mawja']['order']['p']:.3f}). It has {w['mawja']['order']['pairs']} pairs of days in a row: {pairs}.

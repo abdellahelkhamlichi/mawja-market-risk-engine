@@ -35,7 +35,8 @@ In the tables, a p-value in bold (0.05 or less) means that the test refuses the 
 | scenarios: past days, all positions | 35 | 34 | 0.833 | 0.051 | 0.107 | 0.0% | -4.352 | 12.4% |
 | **mawja: scenarios, Pareto tail** | 33 | 34 | 0.894 | **0.040** | 0.160 | 0.0% | -4.353 | 12.6% |
 
-- *Score*: joint loss of Fissler and Ziegel for VaR and ES at 97.5%, lower is better. *Capital*: average amount asked by the Basel rule, in share of the portfolio.
+- *Score*: joint loss of Fissler and Ziegel for VaR and ES at 97.5%, lower is better. *Capital*: average amount asked by the Basel rule of the traffic
+  lights (60-day average of the VaR, ten days, a multiplier that grows with the days beyond), in share of the portfolio.
 - The bell curve says one day in a hundred; it was passed one day in 52.
 - `history` has an acceptable number of days beyond, but they come together, and it asks for 13% more capital than the main method.
 - The main method is refused by the bunching test (p = 0.040). It has 2 pairs of days in a row: 2013-06-19 and 2013-06-20; 2025-04-03 and 2025-04-04.

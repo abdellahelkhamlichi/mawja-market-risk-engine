@@ -38,7 +38,7 @@ def read_prices(content: bytes) -> tuple[pd.DataFrame, list[str]]:
         raise Refusal("the file is larger than 20 MB")
     try:
         d = pd.read_csv(io.BytesIO(content))
-        d.index = pd.to_datetime(d.iloc[:, 0], format="ISO8601")
+        d.index = pd.to_datetime(d.iloc[:, 0].astype(str), format="ISO8601")
         d = d.iloc[:, 1:].astype(float)
     except (ValueError, TypeError, pd.errors.ParserError, pd.errors.EmptyDataError, IndexError, UnicodeDecodeError) as e:
         raise Refusal("the file must be a CSV with dates (2026-12-18) in the first column and numbers in the others") from e
@@ -48,8 +48,8 @@ def read_prices(content: bytes) -> tuple[pd.DataFrame, list[str]]:
     if d.index.duplicated().any():
         raise Refusal(f"two rows have the same date: {d.index[d.index.duplicated()][0].date()}")
     d = d.sort_index()
-    if (d <= 0).any().any():
-        raise Refusal("a price must be above zero")
+    if (d <= 0).any().any() or np.isinf(d.to_numpy()).any():
+        raise Refusal("a price must be a number above zero")
     holes = d.isna().sum()
     d = d.ffill().dropna()
     if len(d) <= methods.LEAST:
