@@ -1,4 +1,8 @@
-"""Run the whole study and write the evidence: small files from which every published number is taken."""
+"""Run the whole study: small files from which every published number is taken.
+
+The files of `artifacts/evidence` were written once, by the versions tagged `freeze` (design, test) and `freeze-2` (corrected, second), and are not written
+again. A new run goes to `artifacts/again` and is compared with them.
+"""
 
 from __future__ import annotations
 
@@ -9,8 +13,11 @@ from pathlib import Path
 import pandas as pd
 
 from mawja import data
-from mawja.config import EVIDENCE, settings
+from mawja.config import EVIDENCE, ROOT, settings
 from mawja.study import allocation, backtests, known_law, regimes, stress, volatility
+
+AGAIN = ROOT / "artifacts" / "again"
+CHANGED = {"design/stress", "test/stress", "test/casablanca_shares"}         # these two parts were corrected after the first test
 
 
 def _save(folder: Path, name: str, x) -> None:
@@ -46,7 +53,7 @@ def sources() -> dict:
 
 def corrected() -> None:
     """The two parts that were corrected after the first test, on the same days. Not blind any more."""
-    folder = EVIDENCE / "corrected"
+    folder = AGAIN / "corrected"
     p = settings()["periods"]
     d = backtests.replay("casablanca", "2013-01-01", "2026-12-18")
     _daily(folder, "casablanca_shares", d)
@@ -57,7 +64,7 @@ def corrected() -> None:
 
 def second() -> None:
     """Portfolios never opened before the second freeze."""
-    folder = EVIDENCE / "second"
+    folder = AGAIN / "second"
     for name, first in (("funds", "2008-04-10"), ("quiet", "2013-01-01"), ("many", "2024-01-01")):
         d = backtests.replay(name, first, "2026-12-18")
         _daily(folder, name, d)
@@ -72,7 +79,7 @@ def run(part: str, say=print) -> None:
     if part in ("corrected", "second"):
         return {"corrected": corrected, "second": second}[part]()
     p = settings()["periods"]
-    folder = EVIDENCE / part
+    folder = AGAIN / part
     first, last = p["design"] if part == "design" else (p["test"][0], p["later"][1])
     end = p["design"][1] if part == "design" else p["test"][1]
     clock = time.time()
@@ -114,3 +121,23 @@ def run(part: str, say=print) -> None:
     _save(folder, "volatility", m.to_dict("records"))
     _save(folder, "news", [volatility.news(*old, delay=k) for k in (1, 7)])
     step("volatility and news")
+
+
+def _numbers(x, name: str = "") -> dict[str, float]:
+    if isinstance(x, dict):
+        return {k: v for key, y in x.items() for k, v in _numbers(y, f"{name}/{key}").items()}
+    if isinstance(x, list):
+        return {k: v for i, y in enumerate(x) for k, v in _numbers(y, f"{name}/{i}").items()}
+    return {name: float(x)} if isinstance(x, int | float) else {}
+
+
+def compare(part: str) -> list[dict]:
+    """Largest gap between the new run and the evidence, file by file."""
+    rows = []
+    for f in sorted((AGAIN / part).glob("*.json")):
+        kept = EVIDENCE / part / f.name
+        a, b = _numbers(json.loads(f.read_text())), _numbers(json.loads(kept.read_text()))
+        gap = max((abs(a[k] - b[k]) for k in a.keys() & b.keys()), default=0.0)
+        name = f"{part}/{f.stem}"
+        rows.append({"file": name, "gap": gap, "same": a.keys() == b.keys() and gap < 1e-3, "corrected_since": name in CHANGED})
+    return rows

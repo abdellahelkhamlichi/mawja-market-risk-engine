@@ -52,12 +52,14 @@ def fetch() -> None:
 
 @app.command()
 def study(part: Annotated[str, typer.Argument(help="design, test, corrected, second or all")] = "all") -> None:
-    """Rebuild the evidence: about 25 minutes for all of it on two cores."""
+    """Run the study again, about 25 minutes on two cores, and compare it with the evidence."""
     from mawja.study import pipeline
 
     for p in ("design", "test", "corrected", "second") if part == "all" else (part,):
         typer.echo(p)
         pipeline.run(p, typer.echo)
+        for r in pipeline.compare(p):
+            typer.echo(f"  {'same' if r['same'] else 'different, corrected since' if r['corrected_since'] else 'DIFFERENT'}  {r['file']}  (largest gap {r['gap']:.2g})")
 
 
 @app.command()

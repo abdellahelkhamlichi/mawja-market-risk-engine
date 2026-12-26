@@ -74,10 +74,13 @@ flowchart LR
 ```bash
 pip install -e ".[dev]"
 mawja fetch            # 120 files, 71 MB, each checked against its SHA-256
-mawja study            # about 25 minutes on two cores
+mawja study            # about 25 minutes on two cores: a new run, compared with the evidence
 mawja docs && mawja page
 pytest
 ```
+
+The files of `artifacts/evidence` were written once and are not written again. The two parts corrected after the first test come out different, as they should; to see the
+first results come out again, use the version of the time: `git checkout freeze`.
 
 The tests need no download and no network.
 
