@@ -5,13 +5,15 @@ The history of the commits shows the hour of each line.
 
 | Portfolio | Sessions judged | Beyond the VaR | Expected |
 |---|---|---|---|
-| eight shares | 0 | 0 | 0.0 |
-| twenty other shares | 0 | 0 | 0.0 |
+| eight shares | 1 | 0 | 0.0 |
+| twenty other shares | 1 | 0 | 0.0 |
 
 | After the session of | Portfolio | VaR 99% | ES 97.5% | Next session | Loss | Beyond |
 |---|---|---|---|---|---|---|
-| 2026-12-25 | twenty other shares | 2.69% | 2.88% | waiting | waiting |  |
-| 2026-12-25 | eight shares | 3.28% | 3.63% | waiting | waiting |  |
+| 2026-12-28 | twenty other shares | 2.59% | 2.84% | waiting | waiting |  |
+| 2026-12-28 | eight shares | 2.78% | 2.94% | waiting | waiting |  |
+| 2026-12-25 | twenty other shares | 2.69% | 2.88% | 2026-12-28 | -0.00% | no |
+| 2026-12-25 | eight shares | 3.28% | 3.63% | 2026-12-28 | -1.12% | no |
 
 Prices: [elouaragli/bourse-officielle](https://github.com/elouaragli/bourse-officielle), a public copy of the official closing prices.
 Equal weights. A measure of risk, not advice to buy or sell.
